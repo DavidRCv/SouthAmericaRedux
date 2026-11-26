@@ -1,0 +1,12 @@
+last_date = "1836.5.1"
+tests = {
+    sar_santos_one_level_is_insufficient = {
+        success = { has_global_variable = sar_fixture_santos_waited }
+        fail = {
+            OR = {
+                has_global_variable = sar_fixture_santos_upgraded
+                has_global_variable = sar_santos_jundiai_complete
+            }
+        }
+    }
+}

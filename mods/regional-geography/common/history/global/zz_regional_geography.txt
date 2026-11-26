@@ -1,0 +1,15 @@
+﻿GLOBAL = {
+    # Belém, Manaus, and Iquitos were the main stops on the historical steamship corridor.
+    # Pastaza is the vanilla state region that contains Iquitos.
+    s:STATE_PARA = { add_state_trait = state_trait_amazon_river }
+    s:STATE_AMAZONAS = { add_state_trait = state_trait_amazon_river }
+    s:STATE_PASTAZA = { add_state_trait = state_trait_amazon_river }
+
+    # Le Creusot and Blanzy worked coal before 1836. Ten levels are a balance choice.
+    s:STATE_BURGUNDY = {
+        change_resource_potential = {
+            type = building_coal_mine
+            amount = 10
+        }
+    }
+}

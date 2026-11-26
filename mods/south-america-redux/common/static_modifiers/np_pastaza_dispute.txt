@@ -1,0 +1,16 @@
+﻿np_pastaza_amazon_administration = {
+    state_infrastructure_add = 5
+    building_group_bg_logging_throughput_add = 0.10
+}
+
+np_pastaza_frontier_consolidated = {
+    country_prestige_add = 10
+}
+
+np_pastaza_frontier_defended = {
+    country_prestige_add = 5
+}
+
+np_pastaza_river_posts = {
+    state_infrastructure_add = 5
+}

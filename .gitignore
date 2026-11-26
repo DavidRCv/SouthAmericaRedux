@@ -1,0 +1,13 @@
+# Local and generated validation data
+.runtime/
+.scratch/
+dist/
+**/.tiger/
+**/__pycache__/
+*.pyc
+*.v3
+*.log
+content_load.json
+pdx_settings.json
+continue_game.json
+dlc_signature

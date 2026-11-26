@@ -1,0 +1,37 @@
+﻿GLOBAL = {
+    set_global_variable = sar_fixture_loaded
+    c:BOL ?= { add_technology_researched = railways }
+    c:CLM ?= {
+        add_technology_researched = railways
+        add_technology_researched = paddle_steamer
+    }
+    c:VNZ ?= { add_technology_researched = paddle_steamer }
+    c:BRZ ?= { add_technology_researched = railways }
+    s:STATE_POTOSI.region_state:BOL ?= {
+        create_building = { building = building_railway level = 1 }
+    }
+    s:STATE_PANAMA.region_state:CLM ?= {
+        create_building = { building = building_railway level = 1 }
+    }
+    s:STATE_ANTIOQUIA.region_state:CLM ?= {
+        remove_building = building_port
+        create_building = { building = building_port level = 2 }
+    }
+    s:STATE_BOLIVAR.region_state:VNZ ?= {
+        if = {
+            limit = { NOT = { has_building = building_trade_center } }
+            create_building = { building = building_trade_center level = 1 }
+        }
+    }
+    s:STATE_SAO_PAULO.region_state:BRZ ?= {
+        create_building = { building = building_railway level = 1 }
+    }
+    s:STATE_SANTA_CATARINA.region_state:BRZ ?= {
+        create_building = { building = building_railway level = 1 }
+        create_building = { building = building_coal_mine level = 1 }
+        if = {
+            limit = { NOT = { has_building = building_port } }
+            create_building = { building = building_port level = 1 }
+        }
+    }
+}

@@ -1,0 +1,60 @@
+﻿state_trait_sar_humboldt_current = {
+    icon = "gfx/interface/icons/state_trait_icons/resources_fish.dds"
+    modifier = { building_fishing_wharf_throughput_add = 0.10 }
+}
+
+state_trait_sar_western_coffee = {
+    icon = "gfx/interface/icons/state_trait_icons/good_soils.dds"
+    modifier = { building_coffee_plantation_throughput_add = 0.10 }
+}
+
+state_trait_sar_santos_export_corridor = {
+    icon = "gfx/interface/icons/state_trait_icons/natural_harbors.dds"
+    modifier = { state_trade_capacity_mult = 0.10 }
+}
+
+state_trait_sar_potosi_rail_supply = {
+    icon = "gfx/interface/icons/state_trait_icons/river.dds"
+    modifier = { state_market_access_price_impact = 0.05 }
+}
+
+state_trait_sar_panama_rail_transit = {
+    icon = "gfx/interface/icons/state_trait_icons/natural_harbors.dds"
+    modifier = { state_trade_capacity_mult = 0.10 }
+}
+
+state_trait_sar_magdalena_navigation = {
+    icon = "gfx/interface/icons/state_trait_icons/river.dds"
+    modifier = { state_infrastructure_add = 5 }
+}
+
+state_trait_sar_orinoco_navigation = {
+    icon = "gfx/interface/icons/state_trait_icons/river.dds"
+    modifier = { state_infrastructure_add = 5 }
+}
+
+state_trait_sar_santa_catarina_coal_route = {
+    icon = "gfx/interface/icons/state_trait_icons/resources_ore.dds"
+    modifier = { building_coal_mine_throughput_add = 0.10 }
+}
+
+state_trait_sar_humboldt_transition = {
+    icon = "gfx/interface/icons/state_trait_icons/resources_fish.dds"
+    modifier = { building_fishing_wharf_throughput_add = 0.05 }
+}
+
+state_trait_sar_llanos_ranching = {
+    icon = "gfx/interface/icons/state_trait_icons/good_soils.dds"
+    modifier = { building_group_bg_ranching_throughput_add = 0.10 }
+}
+
+state_trait_sar_serra_do_mar = {
+    icon = "gfx/interface/icons/state_trait_icons/mountain.dds"
+    modifier = { building_group_bg_infrastructure_construction_efficiency_add = -0.10 }
+}
+
+# Kept for 0.7.0 saves. The terrain update removes it after loading.
+state_trait_sar_potosi_supply_routes = {
+    icon = "gfx/interface/icons/state_trait_icons/river.dds"
+    modifier = {}
+}

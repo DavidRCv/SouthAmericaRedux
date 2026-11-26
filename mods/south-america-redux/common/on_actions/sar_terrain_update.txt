@@ -1,0 +1,35 @@
+﻿on_monthly_pulse = {
+    on_actions = { sar_sync_coastal_terrain }
+}
+
+sar_sync_coastal_terrain = {
+    trigger = {
+        NOT = { has_global_variable = sar_coastal_terrain_synced }
+    }
+
+    effect = {
+        s:STATE_POTOSI = {
+            if = {
+                limit = {
+                    any_scope_state = { has_state_trait = state_trait_sar_potosi_supply_routes }
+                }
+                remove_state_trait = state_trait_sar_potosi_supply_routes
+            }
+        }
+        every_state_region = {
+            limit = {
+                OR = {
+                    this = s:STATE_RIO_DE_JANEIRO
+                    this = s:STATE_SAO_PAULO
+                    this = s:STATE_PARANA
+                    this = s:STATE_SANTA_CATARINA
+                }
+                NOT = {
+                    any_scope_state = { has_state_trait = state_trait_sar_serra_do_mar }
+                }
+            }
+            add_state_trait = state_trait_sar_serra_do_mar
+        }
+        set_global_variable = sar_coastal_terrain_synced
+    }
+}

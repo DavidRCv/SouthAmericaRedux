@@ -1,0 +1,51 @@
+﻿last_date = "1910.1.1"
+
+tests = {
+    sar_santos_jundiai_reward = {
+        success = {
+            has_global_variable = sar_santos_jundiai_complete
+            s:STATE_SAO_PAULO = { any_scope_state = { has_state_trait = state_trait_sar_santos_export_corridor } }
+        }
+        fail = { has_global_variable = sar_santos_jundiai_complete }
+    }
+
+    sar_potosi_railway_reward = {
+        success = {
+            has_global_variable = sar_potosi_railway_complete
+            s:STATE_POTOSI = { any_scope_state = { has_state_trait = state_trait_sar_potosi_rail_supply } }
+        }
+        fail = { has_global_variable = sar_potosi_railway_complete }
+    }
+
+    sar_panama_railway_reward = {
+        success = {
+            has_global_variable = sar_panama_railway_complete
+            s:STATE_PANAMA = { any_scope_state = { has_state_trait = state_trait_sar_panama_rail_transit } }
+        }
+        fail = { has_global_variable = sar_panama_railway_complete }
+    }
+
+    sar_magdalena_steam_reward = {
+        success = {
+            has_global_variable = sar_magdalena_steam_complete
+            s:STATE_ANTIOQUIA = { any_scope_state = { has_state_trait = state_trait_sar_magdalena_navigation } }
+        }
+        fail = { has_global_variable = sar_magdalena_steam_complete }
+    }
+
+    sar_orinoco_steam_reward = {
+        success = {
+            has_global_variable = sar_orinoco_steam_complete
+            s:STATE_BOLIVAR = { any_scope_state = { has_state_trait = state_trait_sar_orinoco_navigation } }
+        }
+        fail = { has_global_variable = sar_orinoco_steam_complete }
+    }
+
+    sar_santa_catarina_coal_reward = {
+        success = {
+            has_global_variable = sar_santa_catarina_coal_complete
+            s:STATE_SANTA_CATARINA = { any_scope_state = { has_state_trait = state_trait_sar_santa_catarina_coal_route } }
+        }
+        fail = { has_global_variable = sar_santa_catarina_coal_complete }
+    }
+}

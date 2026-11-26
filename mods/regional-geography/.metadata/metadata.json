@@ -1,0 +1,12 @@
+{
+  "name": "Regional Geography",
+  "id": "",
+  "version": "0.1.0",
+  "supported_game_version": "1.15.2",
+  "short_description": "Restores the Amazon River infrastructure trait along Belém–Manaus–Iquitos and adds coal capacity to Burgundy.",
+  "tags": [],
+  "relationships": [],
+  "game_custom_data": {
+    "multiplayer_synchronized": true
+  }
+}

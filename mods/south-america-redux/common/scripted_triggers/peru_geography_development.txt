@@ -1,0 +1,8 @@
+﻿np_is_peruvian_development_country = {
+    OR = {
+        c:NPU ?= this
+        c:SPU ?= this
+        c:PEU ?= this
+        c:PBC ?= this
+    }
+}

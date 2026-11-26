@@ -1,0 +1,20 @@
+﻿np_press_pastaza_claim_decision = {
+    is_shown = {
+        c:PEU ?= this
+        NOT = { has_global_variable = np_pastaza_claim_filed }
+    }
+
+    possible = {
+        np_can_file_pastaza_claim = yes
+        NOT = { has_variable = np_pastaza_claim_pending }
+    }
+
+    when_taken = {
+        hidden_effect = {
+            set_variable = { name = np_pastaza_claim_pending days = 90 }
+        }
+        trigger_event = { id = np_pastaza_dispute.1 popup = yes }
+    }
+
+    ai_chance = { value = 0 }
+}

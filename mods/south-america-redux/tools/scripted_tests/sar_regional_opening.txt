@@ -1,0 +1,48 @@
+﻿last_date = "1836.2.1"
+
+tests = {
+    sar_potosi_provisions = {
+        success = {
+            s:STATE_POTOSI.region_state:BOL ?= { has_building = building_maize_farm }
+            s:STATE_POTOSI.region_state:BOL ?= { has_state_trait = state_trait_andes }
+        }
+        fail = { game_date >= 1836.1.8 }
+    }
+
+    sar_granada_opening = {
+        success = {
+            s:STATE_ANTIOQUIA.region_state:CLM ?= { has_building = building_gold_mine }
+            s:STATE_PANAMA.region_state:CLM ?= { has_building = building_port }
+        }
+        fail = { game_date >= 1836.1.8 }
+    }
+
+    sar_venezuelan_opening = {
+        success = {
+            s:STATE_ZULIA.region_state:VNZ ?= { has_building = building_port }
+            s:STATE_WEST_INDIES.region_state:VNZ ?= { has_building = building_livestock_ranch }
+        }
+        fail = { game_date >= 1836.1.8 }
+    }
+
+    sar_brazil_opening = {
+        success = {
+            s:STATE_SAO_PAULO.region_state:BRZ ?= { has_building = building_port has_state_trait = state_trait_sar_serra_do_mar }
+            s:STATE_RIO_DE_JANEIRO.region_state:BRZ ?= { has_state_trait = state_trait_sar_serra_do_mar }
+            s:STATE_PARANA.region_state:BRZ ?= { has_state_trait = state_trait_sar_serra_do_mar }
+            s:STATE_SANTA_CATARINA.region_state:BRZ ?= { has_state_trait = state_trait_sar_serra_do_mar }
+            s:STATE_MARANHAO.region_state:BRZ ?= { has_building = building_cotton_plantation }
+            s:STATE_AMAZONAS.region_state:PRA ?= { has_building = building_maize_farm }
+        }
+        fail = { game_date >= 1836.1.8 }
+    }
+
+    sar_pacific_wharves = {
+        success = {
+            s:STATE_LIMA.region_state:NPU ?= { has_state_trait = state_trait_sar_humboldt_current }
+            s:STATE_ANTOFAGASTA.region_state:BOL ?= { has_state_trait = state_trait_sar_humboldt_current }
+            s:STATE_CHL_BIOBIO.region_state:CHL ?= { has_state_trait = state_trait_sar_humboldt_current has_building = building_fishing_wharf }
+        }
+        fail = { game_date >= 1836.1.8 }
+    }
+}

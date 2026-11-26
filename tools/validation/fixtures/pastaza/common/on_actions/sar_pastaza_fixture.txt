@@ -1,0 +1,46 @@
+﻿on_monthly_pulse = {
+    on_actions = { sar_fixture_split_peace sar_fixture_award_peru sar_fixture_award_ecuador }
+}
+
+sar_fixture_split_peace = {
+    trigger = {
+        game_date < 1836.2.3
+        NOT = { has_global_variable = sar_fixture_peru_claim }
+    }
+    effect = {
+        c:NPU ?= { change_tag = PEU }
+        set_global_variable = np_pastaza_claim_filed
+        set_global_variable = sar_fixture_peru_claim
+    }
+}
+
+sar_fixture_award_peru = {
+    trigger = {
+        game_date >= 1836.2.3
+        NOT = { has_global_variable = sar_fixture_peru_transfer }
+    }
+    effect = {
+        if = {
+            limit = {
+                exists = s:STATE_PASTAZA.region_state:ECU
+                exists = s:STATE_PASTAZA.region_state:PEU
+                NOT = { has_global_variable = np_pastaza_acquisition_rewarded }
+            }
+            set_global_variable = sar_fixture_split_without_acquisition_reward
+        }
+        s:STATE_PASTAZA.region_state:ECU ?= { set_state_owner = c:PEU }
+        set_global_variable = sar_fixture_peru_transfer
+    }
+}
+
+sar_fixture_award_ecuador = {
+    trigger = {
+        game_date >= 1836.4.3
+        NOT = { has_global_variable = sar_fixture_ecuador_transfer }
+    }
+    effect = {
+        s:STATE_PASTAZA.region_state:PEU ?= { set_state_owner = c:ECU }
+        set_global_variable = np_pastaza_loreto_counterclaim
+        set_global_variable = sar_fixture_ecuador_transfer
+    }
+}

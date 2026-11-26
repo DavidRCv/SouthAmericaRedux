@@ -1,0 +1,148 @@
+﻿namespace = np_pastaza_dispute
+
+# Opened by the player through the Pastaza decision.
+np_pastaza_dispute.1 = {
+    type = country_event
+    title = np_pastaza_dispute.1.t
+    desc = np_pastaza_dispute.1.d
+    event_image = { video = "southamerica_aristocrats" }
+
+    trigger = { np_can_file_pastaza_claim = yes }
+
+    option = {
+        name = np_pastaza_dispute.1.a
+        trigger = { np_can_file_pastaza_claim = yes }
+        hidden_effect = { remove_variable = np_pastaza_claim_pending }
+        s:STATE_PASTAZA = { add_claim = ROOT }
+        create_incident = { country = c:ECU value = 5 }
+        hidden_effect = { set_global_variable = np_pastaza_claim_filed }
+        c:ECU ?= { trigger_event = { id = np_pastaza_dispute.2 popup = yes } }
+        ai_chance = { base = 0 }
+    }
+    option = {
+        name = np_pastaza_dispute.1.b
+        default_option = yes
+        hidden_effect = { remove_variable = np_pastaza_claim_pending }
+        ai_chance = { base = 100 }
+    }
+}
+
+# Ecuador can leave its diplomacy defensive or establish a reciprocal claim.
+np_pastaza_dispute.2 = {
+    type = country_event
+    title = np_pastaza_dispute.2.t
+    desc = np_pastaza_dispute.2.d
+    event_image = { video = "southamerica_aristocrats" }
+
+    option = {
+        name = np_pastaza_dispute.2.a
+        default_option = yes
+        ai_chance = { base = 75 }
+    }
+    option = {
+        name = np_pastaza_dispute.2.b
+        trigger = {
+            exists = s:STATE_PASTAZA.region_state:ECU
+            exists = s:STATE_PASTAZA.region_state:PEU
+            NOT = { has_claim = s:STATE_PASTAZA }
+        }
+        s:STATE_PASTAZA = { add_claim = ROOT }
+        set_global_variable = np_pastaza_loreto_counterclaim
+        ai_chance = { base = 25 }
+    }
+}
+
+np_pastaza_dispute.3 = {
+    type = country_event
+    title = np_pastaza_dispute.3.t
+    desc = np_pastaza_dispute.3.d
+    event_image = { video = "southamerica_aristocrats" }
+
+    trigger = {
+        c:PEU ?= this
+        has_global_variable = np_pastaza_claim_filed
+        NOT = { has_global_variable = np_pastaza_acquisition_rewarded }
+        owns_entire_state_region_uncontested = STATE_PASTAZA
+        NOT = { c:ECU ?= { has_war_with = ROOT } }
+    }
+
+    immediate = {
+        set_global_variable = np_pastaza_acquisition_rewarded
+        add_modifier = { name = np_pastaza_frontier_consolidated months = -1 }
+        s:STATE_PASTAZA.region_state:PEU ?= {
+            if = {
+                limit = { NOT = { has_modifier = np_pastaza_amazon_administration } }
+                add_modifier = { name = np_pastaza_amazon_administration months = -1 }
+            }
+        }
+    }
+
+    option = {
+        name = np_pastaza_dispute.3.a
+        default_option = yes
+    }
+}
+
+np_pastaza_dispute.4 = {
+    type = country_event
+    title = np_pastaza_dispute.4.t
+    desc = np_pastaza_dispute.4.d
+    event_image = { video = "southamerica_aristocrats" }
+
+    trigger = {
+        c:ECU ?= this
+        scope:enemy_country ?= c:PEU
+        scope:diplomatic_play ?= { has_variable = np_pastaza_status_quo_war }
+        exists = s:STATE_PASTAZA.region_state:ECU
+        exists = s:STATE_PASTAZA.region_state:PEU
+        NOR = {
+            exists = scope:benefitted_from_wargoal
+            exists = scope:victim_of_wargoal
+            has_global_variable = np_pastaza_defense_rewarded
+        }
+    }
+
+    immediate = {
+        set_global_variable = np_pastaza_defense_rewarded
+        add_modifier = { name = np_pastaza_frontier_defended months = -1 }
+        s:STATE_PASTAZA.region_state:ECU ?= {
+            add_modifier = { name = np_pastaza_river_posts months = -1 }
+        }
+    }
+
+    option = {
+        name = np_pastaza_dispute.4.a
+        default_option = yes
+    }
+}
+
+np_pastaza_dispute.5 = {
+    type = country_event
+    title = np_pastaza_dispute.5.t
+    desc = np_pastaza_dispute.5.d
+    event_image = { video = "southamerica_aristocrats" }
+
+    trigger = {
+        c:ECU ?= this
+        has_global_variable = np_pastaza_loreto_counterclaim
+        NOT = { has_global_variable = np_pastaza_loreto_rewarded }
+        owns_entire_state_region_uncontested = STATE_PASTAZA
+        NOT = { c:PEU ?= { has_war_with = ROOT } }
+    }
+
+    immediate = {
+        set_global_variable = np_pastaza_loreto_rewarded
+        add_modifier = { name = np_pastaza_frontier_consolidated months = -1 }
+        s:STATE_PASTAZA.region_state:ECU ?= {
+            if = {
+                limit = { NOT = { has_modifier = np_pastaza_amazon_administration } }
+                add_modifier = { name = np_pastaza_amazon_administration months = -1 }
+            }
+        }
+    }
+
+    option = {
+        name = np_pastaza_dispute.5.a
+        default_option = yes
+    }
+}

@@ -1,0 +1,77 @@
+﻿on_game_started = {
+    on_actions = { np_loreto_pastaza_setup }
+}
+
+np_loreto_pastaza_setup = {
+    effect = {
+        # Regional Geography can add this trait earlier in global history.
+        s:STATE_PASTAZA = {
+            if = {
+                limit = { NOT = { any_scope_state = { has_state_trait = state_trait_amazon_river } } }
+                add_state_trait = state_trait_amazon_river
+            }
+        }
+    }
+}
+
+on_monthly_pulse_country = {
+    on_actions = { np_pastaza_dispute_monthly }
+}
+
+np_pastaza_dispute_monthly = {
+    trigger = {
+        OR = {
+            AND = {
+                c:PEU ?= this
+                has_global_variable = np_pastaza_claim_filed
+                NOT = { has_global_variable = np_pastaza_acquisition_rewarded }
+            }
+            AND = {
+                c:ECU ?= this
+                has_global_variable = np_pastaza_loreto_counterclaim
+                NOT = { has_global_variable = np_pastaza_loreto_rewarded }
+            }
+        }
+    }
+    events = {
+        np_pastaza_dispute.3
+        np_pastaza_dispute.5
+    }
+}
+
+on_diplo_play_war_start = {
+    on_actions = { np_pastaza_dispute_record_defense }
+}
+
+np_pastaza_dispute_record_defense = {
+    trigger = {
+        has_global_variable = np_pastaza_claim_filed
+        NOT = { has_global_variable = np_pastaza_defense_rewarded }
+        is_diplomatic_play_type = dp_return_state
+        initiator ?= c:PEU
+        target ?= c:ECU
+        s:STATE_PASTAZA.region_state:ECU ?= {
+            is_target_of_wargoal = c:PEU
+        }
+        war ?= {
+            is_target_of_wargoal_in_war = c:ECU
+            NOT = { is_holder_of_wargoal_in_war = c:ECU }
+        }
+    }
+    effect = {
+        # Keep the original demands attached to this play even after settlement clears them.
+        set_variable = np_pastaza_status_quo_war
+    }
+}
+
+on_won_war = {
+    on_actions = { np_pastaza_dispute_won_war }
+}
+
+np_pastaza_dispute_won_war = {
+    trigger = {
+        c:ECU ?= this
+        scope:diplomatic_play ?= { has_variable = np_pastaza_status_quo_war }
+    }
+    events = { np_pastaza_dispute.4 }
+}

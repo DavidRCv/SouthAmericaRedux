@@ -1,0 +1,22 @@
+﻿on_monthly_pulse = {
+    on_actions = { sar_fixture_santos_upgrade }
+}
+
+sar_fixture_santos_upgrade = {
+    trigger = {
+        game_date >= 1836.2.3
+        NOT = { has_global_variable = sar_fixture_santos_upgraded }
+    }
+
+    effect = {
+        if = {
+            limit = { NOT = { has_global_variable = sar_santos_jundiai_complete } }
+            set_global_variable = sar_fixture_santos_waited
+        }
+        s:STATE_SAO_PAULO.region_state:BRZ ?= {
+            remove_building = building_port
+            create_building = { building = building_port level = 2 }
+        }
+        set_global_variable = sar_fixture_santos_upgraded
+    }
+}

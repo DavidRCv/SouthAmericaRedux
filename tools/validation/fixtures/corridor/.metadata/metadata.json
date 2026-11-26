@@ -1,0 +1,1 @@
+{"name": "SAR validation fixture", "version": "1", "supported_game_version": "1.15.2", "game_custom_data": {"replace_paths": ["tools/scripted_tests"]}}

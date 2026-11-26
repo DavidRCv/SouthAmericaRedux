@@ -1,0 +1,29 @@
+last_date = "1836.2.1"
+
+tests = {
+    sar_loreto_pastaza_opens_split = {
+        success = {
+            exists = s:STATE_PASTAZA.region_state:NPU
+            exists = s:STATE_PASTAZA.region_state:ECU
+            s:STATE_PASTAZA.region_state:NPU ?= { has_state_trait = state_trait_amazon_river }
+            s:STATE_PASTAZA.region_state:ECU ?= { has_state_trait = state_trait_amazon_river }
+        }
+        fail = {
+            game_date >= 1836.1.8
+            NOT = {
+                exists = s:STATE_PASTAZA.region_state:NPU
+                exists = s:STATE_PASTAZA.region_state:ECU
+                s:STATE_PASTAZA.region_state:NPU ?= { has_state_trait = state_trait_amazon_river }
+                s:STATE_PASTAZA.region_state:ECU ?= { has_state_trait = state_trait_amazon_river }
+            }
+        }
+    }
+
+    sar_ucayali_starts_with_maize = {
+        success = {
+            s:STATE_NP_UCAYALI.region_state:NPU ?= { has_building = building_maize_farm }
+        }
+        fail = { game_date >= 1836.1.8 }
+    }
+}
+

@@ -1,0 +1,51 @@
+﻿last_date = "1890.1.1"
+
+tests = {
+    sar_peru_unifies_loreto_pastaza = {
+        success = {
+            has_global_variable = np_pastaza_acquisition_rewarded
+            c:PEU ?= {
+                owns_entire_state_region = STATE_PASTAZA
+                has_modifier = np_pastaza_frontier_consolidated
+            }
+            s:STATE_PASTAZA.region_state:PEU ?= { has_modifier = np_pastaza_amazon_administration }
+        }
+        fail = { has_global_variable = np_pastaza_acquisition_rewarded }
+    }
+
+    sar_ecuador_unifies_loreto_pastaza = {
+        success = {
+            has_global_variable = np_pastaza_loreto_rewarded
+            c:ECU ?= {
+                owns_entire_state_region = STATE_PASTAZA
+                has_modifier = np_pastaza_frontier_consolidated
+            }
+            s:STATE_PASTAZA.region_state:ECU ?= { has_modifier = np_pastaza_amazon_administration }
+        }
+        fail = { has_global_variable = np_pastaza_loreto_rewarded }
+    }
+
+    sar_ecuador_defends_its_share = {
+        success = {
+            has_global_variable = np_pastaza_defense_rewarded
+            exists = s:STATE_PASTAZA.region_state:PEU
+            c:ECU ?= { has_modifier = np_pastaza_frontier_defended }
+            s:STATE_PASTAZA.region_state:ECU ?= { has_modifier = np_pastaza_river_posts }
+        }
+        fail = { has_global_variable = np_pastaza_defense_rewarded }
+    }
+
+    sar_central_railway_rewards_both_states = {
+        success = {
+            has_global_variable = np_central_railway_built
+            s:STATE_LIMA = {
+                any_scope_state = { has_state_trait = state_trait_np_central_railway }
+            }
+            s:STATE_NP_JUNIN = {
+                any_scope_state = { has_state_trait = state_trait_np_central_railway }
+            }
+        }
+        fail = { has_global_variable = np_central_railway_built }
+    }
+}
+

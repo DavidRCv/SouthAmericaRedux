@@ -1,0 +1,135 @@
+﻿je_np_callao_industry = {
+    group = je_group_historical_content
+    icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+    is_shown_when_inactive = {
+        np_is_peruvian_development_country = yes
+        owns_entire_state_region = STATE_LIMA
+        NOT = { has_global_variable = np_callao_industry_complete }
+    }
+
+    possible = {
+        owns_entire_state_region = STATE_LIMA
+        game_date >= 1848.1.1
+        has_technology_researched = manufacturies
+    }
+
+    can_deactivate = yes
+
+    outcome = {
+        header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
+        conclusion_desc = je_np_callao_industry_completed
+        color = "gold_positive"
+
+        trigger = {
+            np_is_peruvian_development_country = yes
+            owns_entire_state_region = STATE_LIMA
+            NOT = { has_global_variable = np_callao_industry_complete }
+            any_scope_state = {
+                state_region = s:STATE_LIMA
+                any_scope_building = {
+                    is_building_type = building_port
+                    level >= 2
+                }
+                has_building = building_textile_mill
+            }
+        }
+
+        effect = {
+            set_global_variable = np_callao_industry_complete
+            s:STATE_LIMA = { add_state_trait = state_trait_np_callao_workshops }
+        }
+    }
+}
+
+je_np_arequipa_copper = {
+    group = je_group_historical_content
+    icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+    is_shown_when_inactive = {
+        np_is_peruvian_development_country = yes
+        owns_entire_state_region = STATE_AREQUIPA
+        NOT = { has_global_variable = np_arequipa_copper_expanded }
+    }
+
+    possible = {
+        owns_entire_state_region = STATE_AREQUIPA
+        has_technology_researched = dynamite
+    }
+
+    can_deactivate = yes
+
+    outcome = {
+        header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
+        conclusion_desc = je_np_arequipa_copper_completed
+        color = "gold_positive"
+
+        trigger = {
+            np_is_peruvian_development_country = yes
+            owns_entire_state_region = STATE_AREQUIPA
+            NOT = { has_global_variable = np_arequipa_copper_expanded }
+            any_scope_state = {
+                state_region = s:STATE_AREQUIPA
+                has_building = building_railway
+                has_building = building_copper_mine
+            }
+        }
+
+        effect = {
+            set_global_variable = np_arequipa_copper_expanded
+            s:STATE_AREQUIPA = {
+                change_resource_potential = {
+                    type = building_copper_mine
+                    amount = 4
+                }
+            }
+        }
+    }
+}
+
+je_np_cusco_copper = {
+    group = je_group_historical_content
+    icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+    is_shown_when_inactive = {
+        np_is_peruvian_development_country = yes
+        owns_entire_state_region = STATE_NP_CUSCO
+        NOT = { has_global_variable = np_cusco_copper_opened }
+    }
+
+    possible = {
+        owns_entire_state_region = STATE_NP_CUSCO
+        has_technology_researched = dynamite
+    }
+
+    can_deactivate = yes
+
+    outcome = {
+        header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
+        conclusion_desc = je_np_cusco_copper_completed
+        color = "gold_positive"
+
+        trigger = {
+            np_is_peruvian_development_country = yes
+            owns_entire_state_region = STATE_NP_CUSCO
+            NOT = { has_global_variable = np_cusco_copper_opened }
+            any_scope_state = {
+                state_region = s:STATE_NP_CUSCO
+                has_building = building_railway
+            }
+        }
+
+        effect = {
+            set_global_variable = np_cusco_copper_opened
+            s:STATE_NP_CUSCO = {
+                change_resource_potential = {
+                    type = building_copper_mine
+                    amount = 6
+                }
+            }
+        }
+    }
+}

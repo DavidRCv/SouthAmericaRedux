@@ -1,0 +1,12 @@
+{
+  "name": "South America Redux 0.7.0",
+  "id": "",
+  "version": "0.7.1",
+  "supported_game_version": "1.15.2",
+  "short_description": "Rebalances the regional economies of Peru, Ecuador, Chile, and Argentina, with coastal fisheries, northern resource economies, and regional transport projects.",
+  "tags": [],
+  "relationships": [],
+  "game_custom_data": {
+    "multiplayer_synchronized": true
+  }
+}
