@@ -1,9 +1,9 @@
 {
-  "name": "South America Redux 0.7.0",
+  "name": "SAR (No border changes)",
   "id": "",
-  "version": "0.8.0",
+  "version": "0.8.0-nb.1",
   "supported_game_version": "1.15.2",
-  "short_description": "Rebalances the regional economies of Peru, Ecuador, Chile, and Argentina, with coastal fisheries, northern resource economies, regional transport projects, and a Pacific Coast dispute.",
+  "short_description": "South America Redux with the vanilla state map, regional economies and projects, and the Pacific Coast dispute.",
   "tags": [],
   "relationships": [],
   "game_custom_data": {

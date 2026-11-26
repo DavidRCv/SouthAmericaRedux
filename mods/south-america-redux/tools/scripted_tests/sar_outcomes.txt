@@ -35,13 +35,10 @@ tests = {
         fail = { has_global_variable = np_pastaza_defense_rewarded }
     }
 
-    sar_central_railway_rewards_both_states = {
+    sar_central_railway_rewards_lima = {
         success = {
             has_global_variable = np_central_railway_built
             s:STATE_LIMA = {
-                any_scope_state = { has_state_trait = state_trait_np_central_railway }
-            }
-            s:STATE_NP_JUNIN = {
                 any_scope_state = { has_state_trait = state_trait_np_central_railway }
             }
         }

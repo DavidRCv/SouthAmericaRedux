@@ -13,7 +13,6 @@
     possible = {
         has_technology_researched = railways
         owns_entire_state_region = STATE_LIMA
-        owns_entire_state_region = STATE_NP_JUNIN
         NOT = { has_global_variable = np_central_railway_built }
     }
 
@@ -29,20 +28,12 @@
 
         trigger = {
             owns_entire_state_region = STATE_LIMA
-            owns_entire_state_region = STATE_NP_JUNIN
             NOT = { has_global_variable = np_central_railway_built }
             any_scope_state = {
                 state_region = s:STATE_LIMA
                 any_scope_building = {
                     is_building_type = building_railway
-                    level >= 1
-                }
-            }
-            any_scope_state = {
-                state_region = s:STATE_NP_JUNIN
-                any_scope_building = {
-                    is_building_type = building_railway
-                    level >= 1
+                    level >= 2
                 }
             }
         }
@@ -50,7 +41,6 @@
         effect = {
             set_global_variable = np_central_railway_built
             s:STATE_LIMA = { add_state_trait = state_trait_np_central_railway }
-            s:STATE_NP_JUNIN = { add_state_trait = state_trait_np_central_railway }
             trigger_event = { id = north_peru_railway.1 popup = yes }
         }
     }

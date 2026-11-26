@@ -1,0 +1,19 @@
+﻿on_monthly_pulse = {
+    on_actions = { sar_central_railway_fixture_expand }
+}
+
+sar_central_railway_fixture_expand = {
+    trigger = {
+        game_date >= 1836.3.1
+        NOT = { has_global_variable = sar_fixture_central_railway_expanded }
+        exists = s:STATE_LIMA.region_state:NPU
+    }
+
+    effect = {
+        set_global_variable = sar_fixture_central_railway_expanded
+        s:STATE_LIMA.region_state:NPU ?= {
+            remove_building = building_railway
+            create_building = { building = building_railway level = 2 }
+        }
+    }
+}

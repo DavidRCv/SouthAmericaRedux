@@ -1,0 +1,12 @@
+{
+  "name": "SAR vanilla borders - Central Railway test",
+  "version": "1",
+  "supported_game_version": "1.15.2",
+  "id": "",
+  "short_description": "Isolated test of the Lima railway completion threshold.",
+  "tags": [],
+  "relationships": [],
+  "game_custom_data": {
+    "multiplayer_synchronized": true
+  }
+}

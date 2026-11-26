@@ -1,5 +1,7 @@
 # South America Redux roadmap
 
+This page records the split edition through v0.8.0. For work specific to this branch, see [Vanilla-border design and verification](no-border-changes.md).
+
 ## 0.8.0 narrative and continuity update
 
 The repository is the canonical source. Tag v0.7.1 records the imported local baseline, including its companion mod, validation fixtures, and release history. The launcher's existing mod name remains the save identity, and the metadata version marks the release.

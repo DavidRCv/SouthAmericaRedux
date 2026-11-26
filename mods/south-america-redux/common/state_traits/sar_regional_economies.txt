@@ -40,7 +40,7 @@ state_trait_sar_santa_catarina_coal_route = {
 
 state_trait_sar_humboldt_transition = {
     icon = "gfx/interface/icons/state_trait_icons/resources_fish.dds"
-    modifier = { building_fishing_wharf_throughput_add = 0.05 }
+    modifier = { building_fishing_wharf_throughput_add = 0.075 }
 }
 
 state_trait_sar_llanos_ranching = {

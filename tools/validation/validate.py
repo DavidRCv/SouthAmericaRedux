@@ -86,16 +86,6 @@ def ownership(root, region_names):
     return result
 
 
-def population(root):
-    totals = Counter()
-    for node in history(root, POPS, "POPS").values():
-        for owner, state in blocks(node).items():
-            for pop in values(state, "create_pop"):
-                key = (owner, field(pop, "culture"), field(pop, "pop_type", "free"))
-                totals[key] += int(field(pop, "size", "0"))
-    return totals
-
-
 def localized_keys(mod, language, errors):
     found = Counter()
     for path in (mod / "localization" / language).rglob("*.yml"):
@@ -108,25 +98,10 @@ def localized_keys(mod, language, errors):
     return set(found)
 
 
-def components(provinces, neighbors):
-    remaining = set(provinces)
-    sizes = []
-    while remaining:
-        pending = [remaining.pop()]
-        size = 0
-        while pending:
-            province = pending.pop()
-            size += 1
-            adjacent = neighbors[province] & remaining
-            remaining.difference_update(adjacent)
-            pending.extend(adjacent)
-        sizes.append(size)
-    return sorted(sizes, reverse=True)
-
-
-def check_geometry(game, regions, changed, owned_states):
-    target = {int(province[1:], 16) for key in changed
-              for province in provinces(regions[key], "provinces")}
+def check_changed_ports(game, regions, vanilla):
+    adjusted = {key: field(node, "port") for key, node in regions.items()
+                if field(node, "port") and field(node, "port") != field(vanilla[key], "port")}
+    target = {int(port[1:], 16) for port in adjusted.values()}
     result = subprocess.run(
         ["node", str(HERE / "province_edges.js"), str(game / "map_data/provinces.png")],
         input=json.dumps(sorted(target)), capture_output=True, text=True, check=True,
@@ -137,30 +112,15 @@ def check_geometry(game, regions, changed, owned_states):
         neighbors[a].add(b)
         neighbors[b].add(a)
     sea = set(provinces(parse(game / "map_data/default.map"), "sea_starts"))
-    errors = []
-    for key in sorted(changed):
-        node = regions[key]
-        pieces = components(provinces(node, "provinces"), neighbors)
-        # Guayas includes the detached Galapagos province.
-        if len(pieces) > 1 and (key, pieces) != ("STATE_ECU_GUAYAS", [14, 1]):
-            errors.append(f"{key} is split into land components {pieces}")
-        if (port := field(node, "port")) and not neighbors[port.lower()] & sea:
-            errors.append(f"{key} port hub does not border a sea province")
-    for (key, owner), owned in sorted(owned_states.items()):
-        if key not in changed:
-            continue
-        pieces = components(owned, neighbors)
-        if len(pieces) > 1 and (key, owner, pieces) != ("STATE_ECU_GUAYAS", "ECU", [14, 1]):
-            errors.append(f"{owner}'s portion of {key} is split into land components {pieces}")
-    return errors
+    return [f"{key} port hub does not border a sea province"
+            for key, port in adjusted.items() if not neighbors[port.lower()] & sea]
 
 
 def check_regional_expansion(game, mod, regions):
     errors = []
     coast = {
-        "STATE_NP_COSTA_NORTE", "STATE_LIMA", "STATE_ICA", "STATE_AREQUIPA",
-        "STATE_TARAPACA", "STATE_ANTOFAGASTA", "STATE_CHL_NORTE_CHICO",
-        "STATE_SANTIAGO", "STATE_CHL_COLCHAGUA_MAULE", "STATE_CHL_BIOBIO",
+        "STATE_CAJAMARCA", "STATE_LIMA", "STATE_ICA", "STATE_AREQUIPA",
+        "STATE_TARAPACA", "STATE_ANTOFAGASTA", "STATE_SANTIAGO",
     }
     actual_coast = {key for key, region in regions.items()
                     if "state_trait_sar_humboldt_current" in items(region, "traits")}
@@ -202,7 +162,7 @@ def check_regional_expansion(game, mod, regions):
         ("SAO_PAULO", "BRZ", "port"): 1,
         ("BAHIA", "BRZ", "coffee_plantation"): 5,
         ("RIO_DE_JANEIRO", "BRZ", "coffee_plantation"): 3,
-        ("CHL_BIOBIO", "CHL", "fishing_wharf"): 1,
+        ("LOS_RIOS", "CHL", "fishing_wharf"): 1,
     }
     known_methods = {
         match for path in (game / "common/production_methods").glob("*.txt")
@@ -214,9 +174,7 @@ def check_regional_expansion(game, mod, regions):
         for definition in values(entry, "create_building"):
             if field(definition, "building") != "building_" + building:
                 continue
-            levels += sum(int(field(part, "levels", "0"))
-                          for _, part in field(definition, "add_ownership", [])
-                          if isinstance(part, list))
+            levels += building_levels(definition)
             for method in items(definition, "activate_production_methods"):
                 if method not in known_methods:
                     errors.append(f"Unknown production method {method} in {state}")
@@ -305,103 +263,109 @@ def check_event_presentation(game, mod):
     return errors
 
 
-def compare(game, mod, geometry):
+def building_levels(node):
+    ownership = field(node, "add_ownership", [])
+    return int(field(node, "level", "0")) + sum(
+        int(field(part, "levels", "0")) for _, part in ownership
+    )
+
+
+def regional_building_totals(game, mod, regions, errors):
+    building_history = history(mod, BUILDINGS, "BUILDINGS")
+    owned = {(region, owner) for pairs in ownership(game, regions).values()
+             for region, owner in pairs}
+    totals = Counter()
+    for state_id, owners in building_history.items():
+        region = state_id.removeprefix("s:")
+        for scope, state in owners:
+            owner = scope.removeprefix("region_state:")
+            if (region, owner) not in owned:
+                errors.append(f"{region} has opening buildings for non-owner {owner}")
+                continue
+            levels = Counter()
+            for entry in values(state, "create_building"):
+                kind = field(entry, "building")
+                levels[kind] += building_levels(entry)
+                totals[owner, kind] += building_levels(entry)
+            node = regions[region]
+            limits = dict(field(node, "capped_resources", []))
+            for kind, cap in limits.items():
+                if levels[kind] > int(cap):
+                    errors.append(f"{region} {owner} starts with {levels[kind]} {kind} above {cap}")
+            farm_levels = sum(levels[kind] for kind in items(node, "arable_resources"))
+            if farm_levels > int(field(node, "arable_land", "0")):
+                errors.append(f"{region} {owner} starts above its arable land")
+    return totals
+
+
+def resource_budgets(regions):
+    totals = Counter()
+    for node in regions.values():
+        totals["arable_land"] += int(field(node, "arable_land", "0"))
+        for kind, amount in field(node, "capped_resources", []):
+            totals[kind, "capped"] += int(amount)
+        for resource in values(node, "resource"):
+            for key in ("discovered_amount", "undiscovered_amount"):
+                if amount := field(resource, key):
+                    totals[field(resource, "type"), key] += int(amount)
+    return totals
+
+
+def compare(game, mod, geometry, baseline=None):
     errors = []
     map_tree = parse(mod / REGIONS)
     regions = blocks(map_tree)
     vanilla = blocks(parse(game / REGIONS))
-    changed = {key for key, value in regions.items() if vanilla.get(key) != value}
-    for key, count in Counter(key for key, _ in map_tree if key).items():
-        if count > 1:
-            errors.append(f"Duplicate map key {key}")
+    if len(map_tree) != len(regions) or set(regions) != set(vanilla):
+        return ["State region keys must match vanilla exactly and be unique"], 0, 0
+    changed = {key for key, node in regions.items() if vanilla[key] != node}
+    province_count = sum(len(items(node, "provinces")) for node in regions.values())
+    changed_hubs = {"STATE_ANTOFAGASTA", "STATE_MIRANDA", "STATE_RIO_DE_JANEIRO"}
+    for key, node in regions.items():
+        stock = vanilla[key]
+        for map_field in ("id", "provinces", "impassable"):
+            if field(node, map_field) != field(stock, map_field):
+                errors.append(f"{key} {map_field} differs from vanilla")
+        for hub in ("city", "farm", "mine", "wood", "port"):
+            if (location := field(node, hub)) and location.lower() not in provinces(node, "provinces"):
+                errors.append(f"{key} {hub} hub is outside its map region")
+            if key not in changed_hubs and field(node, hub) != field(stock, hub):
+                errors.append(f"{key} {hub} hub differs from vanilla")
 
-    game_provinces = {province for node in vanilla.values() for province in provinces(node, "provinces")}
-    by_province = defaultdict(list)
-    by_id = defaultdict(list)
-    other_regions = [
-        path for path in (game / REGIONS.parent).glob("*.txt") if path.name != REGIONS.name
-    ]
-    world = regions.copy()
-    for path in other_regions:
-        world.update(blocks(parse(path)))
-    for key, node in world.items():
-        for province in provinces(node, "provinces"):
-            by_province[province].append(key)
-        if region_id := field(node, "id"):
-            by_id[region_id].append(key)
-    for province, names in by_province.items():
-        if len(names) != 1 and changed.intersection(names):
-            errors.append(f"Province {province} occurs in {names}")
-    for region_id, names in by_id.items():
-        if len(names) != 1 and changed.intersection(names):
-            errors.append(f"ID {region_id} occurs in {names}")
+    for path in (STATES, POPS):
+        if (mod / path).exists():
+            errors.append(f"The variant should inherit vanilla {path}")
+    buildings = regional_building_totals(game, mod, regions, errors)
+    if baseline:
+        original = blocks(parse(baseline / REGIONS))
+        if resource_budgets(original) != resource_budgets(regions):
+            errors.append("Total South American arable land or resource capacity differs from the split edition")
+        original_buildings = Counter()
+        for state in history(baseline, BUILDINGS, "BUILDINGS").values():
+            for scope, history_node in state:
+                for entry in values(history_node, "create_building"):
+                    original_buildings[scope.removeprefix("region_state:"), field(entry, "building")] += building_levels(entry)
+        if buildings != original_buildings:
+            errors.append("Opening building levels by country and type differ from the split edition")
 
-    new_provinces = {province for node in regions.values() for province in provinces(node, "provinces")}
-    if new_provinces != game_provinces:
-        errors.append("South American province set differs from vanilla")
-    original = ownership(game, vanilla)
-    candidate = ownership(mod, regions)
-    owned_states = defaultdict(set)
-    for province in sorted(game_provinces | new_provinces):
-        old_owners = sorted(owner for _, owner in original.get(province, []))
-        new_owners = sorted(owner for _, owner in candidate.get(province, []))
-        if old_owners != new_owners:
-            errors.append(f"Province {province} ownership changed ({old_owners} to {new_owners})")
-        for region, owner in candidate.get(province, []):
-            owned_states[region, owner].add(province)
-            if region not in by_province[province]:
-                errors.append(f"History assigns province {province} outside {region}")
-    if population(game) != population(mod):
-        errors.append("Population differs by country, culture, or free or enslaved status")
-
-    all_buildings = history(mod, BUILDINGS, "BUILDINGS")
-    for region in sorted(changed):
-        node = regions[region]
-        region_provinces = set(provinces(node, "provinces"))
-        for kind in ("city", "farm", "mine", "wood", "port"):
-            if (hub := field(node, kind)) and hub.lower() not in region_provinces:
-                errors.append(f"{region} {kind} hub is outside its map region")
-        levels = Counter()
-        for tagged_owner, state in blocks(all_buildings.get(f"s:{region}", [])).items():
-            owner = tagged_owner.removeprefix("region_state:")
-            for building in values(state, "create_building"):
-                kind = field(building, "building")
-                owned = blocks(field(building, "add_ownership", []))
-                levels[kind] += sum(int(field(part, "levels", "0")) for part in owned.values())
-                if kind == "building_port" and field(node, "port", "").lower() not in owned_states[region, owner]:
-                    errors.append(f"{region} starting port hub is outside {owner}'s provinces")
-                if not owned_states[region, owner]:
-                    errors.append(f"{region} {owner} has building history without a state")
-        for kind, cap in field(node, "capped_resources", []):
-            if isinstance(cap, str) and cap.isdigit() and levels[kind] > int(cap):
-                errors.append(f"{region} starts with {levels[kind]} {kind} levels above a cap of {cap}")
-        farm_levels = sum(levels[kind] for kind in items(node, "arable_resources"))
-        if farm_levels > int(field(node, "arable_land", "0")):
-            errors.append(f"{region} starts above its arable land total")
-
-    frontier = regions.get("STATE_PASTAZA", [])
-    if len(provinces(frontier, "provinces")) != 73 or field(frontier, "arable_land") != "39":
-        errors.append("Loreto–Pastaza should share 73 provinces and 39 arable land")
-    for owner, count in (("ECU", 51), ("NPU", 22)):
-        if len(owned_states["STATE_PASTAZA", owner]) != count:
-            errors.append(f"Loreto–Pastaza should start with {count} provinces owned by {owner}")
-    if "STATE_NP_LORETO" in regions:
-        errors.append("Obsolete Loreto state-region key still exists")
+    obsolete = re.compile(r"\bSTATE_(?:NP_\w+|ECU_(?:GUAYAS|AZUAY)|"
+                          r"ARG_(?:SOUTH_BUENOS_AIRES|WESTERN_PAMPAS|ENTRE_RIOS)|"
+                          r"CHL_(?:NORTE_CHICO|COLCHAGUA_MAULE|BIOBIO))\b")
     for path in mod.rglob("*.txt"):
-        if "STATE_NP_LORETO" in path.read_text(encoding="utf-8-sig"):
-            errors.append(f"Obsolete Loreto reference in {path.relative_to(mod)}")
+        if obsolete.search(path.read_text(encoding="utf-8-sig")):
+            errors.append(f"Obsolete state reference in {path.relative_to(mod)}")
+    frontier = ownership(game, ["STATE_PASTAZA"])
+    if Counter(owner for pairs in frontier.values() for _, owner in pairs) != {"ECU": 51, "NPU": 22}:
+        errors.append("Loreto–Pastaza no longer starts with 51 Ecuadorian and 22 North Peruvian provinces")
     if localized_keys(mod, "english", errors) != localized_keys(mod, "spanish", errors):
         errors.append("English and Spanish localization keys differ")
     if not (mod / "events/north_peru_railway.txt").read_bytes().startswith(b"\xef\xbb\xbf"):
         errors.append("Railway event is missing its required UTF-8 BOM")
     if geometry:
-        errors.extend(check_geometry(game, regions, changed, owned_states))
-    if (mod / "common/journal_entries/sar_trade_corridors.txt").exists():
-        errors.extend(check_regional_expansion(game, mod, regions))
-    if (mod / "events/sar_pacific_dispute.txt").is_file():
-        errors.extend(check_event_presentation(game, mod))
-
-    return errors, len(changed), len(new_provinces)
+        errors.extend(check_changed_ports(game, regions, vanilla))
+    errors.extend(check_regional_expansion(game, mod, regions))
+    errors.extend(check_event_presentation(game, mod))
+    return errors, len(changed), province_count
 
 
 def tiger(executable, game, mod, baseline, regional):
@@ -444,17 +408,17 @@ def main():
     args.add_argument("--tiger", type=Path, nargs="?", const=HERE / ".tiger/vic3-tiger.exe")
     args.add_argument("--baseline", type=Path)
     args.add_argument("--regional", type=Path)
-    args.add_argument("--geometry", action="store_true", help="Check land and port edges using Node.js")
+    args.add_argument("--geometry", action="store_true", help="Check moved port edges using Node.js")
     settings = args.parse_args()
     game = settings.game.resolve()
     mod = settings.mod.resolve()
-    errors, changed, provinces_count = compare(game, mod, settings.geometry)
+    errors, changed, provinces_count = compare(game, mod, settings.geometry, settings.baseline)
     if errors:
         print("\n".join(errors))
         return 1
-    print(f"Starting history passed: {changed} changed regions, {provinces_count} South American provinces")
+    print(f"Vanilla borders and starting history passed for {provinces_count} provinces ({changed} economic or hub edits)")
     if settings.geometry:
-        print("Land connectivity and port sea edges passed (including the Guayas island exception).")
+        print("All changed South American ports border a sea province.")
     overrides = sorted(path.relative_to(mod) for path in mod.rglob("*")
                        if path.is_file() and (game / path.relative_to(mod)).is_file())
     print(f"{len(overrides)} vanilla file overrides:")

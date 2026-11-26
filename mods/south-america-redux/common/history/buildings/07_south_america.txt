@@ -1,142 +1,109 @@
 ﻿BUILDINGS={
-	s:STATE_ECUADOR={
-		region_state:ECU={
-			create_building={
-				building="building_government_administration"
-				add_ownership={
-					country={
-						country="c:ECU"
-						levels=1
+	s:STATE_ECUADOR = {
+		region_state:ECU = {
+			create_building = {
+				building = "building_government_administration"
+				add_ownership = {
+					country = {
+						country = "c:ECU"
+						levels = 1
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_simple_organization" "pm_religious_bureaucrats" "pm_professional_bureaucrats" }
+				reserves = 1
+				activate_production_methods = { "pm_simple_organization" "pm_religious_bureaucrats" "pm_professional_bureaucrats" }
 			}
-			create_building={
-				building="building_maize_farm"
-				add_ownership={
-					building={
-						type="building_manor_house"
-						country="c:ECU"
-						levels=2
-						region="STATE_ECUADOR"
+			create_building = {
+				building = "building_maize_farm"
+				add_ownership = {
+					building = {
+						type = "building_manor_house"
+						country = "c:ECU"
+						region = "STATE_ECUADOR"
+						levels = 4
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_simple_farming" "pm_no_secondary" "pm_tools_disabled"  }
+				reserves = 1
+				activate_production_methods = { "pm_simple_farming" "pm_no_secondary" "pm_tools_disabled" }
 			}
-		}
-	}
-	s:STATE_ECU_GUAYAS={
-		region_state:ECU={
-			create_building={
-				building="building_trade_center"
-				activate_production_methods={ "pm_trade_center_trade_quantity_normal" }
-				add_ownership={
-					building={
-						type="building_trade_center"
-						country="c:ECU"
-						levels=1
-						region="STATE_ECU_GUAYAS"
+			create_building = {
+				building = "building_trade_center"
+				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
+				add_ownership = {
+					building = {
+						type = "building_trade_center"
+						country = "c:ECU"
+						levels = 1
+						region = "STATE_ECUADOR"
 					}
 				}
-				reserves=1
+				reserves = 1
 			}
-			create_building={
-				building="building_fishing_wharf"
-				add_ownership={
-					building={
-						type="building_fishing_wharf"
-						country="c:ECU"
-						levels=1
-						region="STATE_ECU_GUAYAS"
+			create_building = {
+				building = "building_fishing_wharf"
+				add_ownership = {
+					building = {
+						type = "building_fishing_wharf"
+						country = "c:ECU"
+						levels = 1
+						region = "STATE_ECUADOR"
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
+				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" "pm_unrefrigerated" }
 			}
-			create_building={
-				building="building_maize_farm"
-				add_ownership={
-					building={
-						type="building_manor_house"
-						country="c:ECU"
-						levels=1
-						region="STATE_ECU_GUAYAS"
+			create_building = {
+				building = "building_cotton_plantation"
+				add_ownership = {
+					building = {
+						type = "building_manor_house"
+						country = "c:ECU"
+						levels = 1
+						region = "STATE_ECUADOR"
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_simple_farming" "pm_no_secondary" "pm_tools_disabled"  }
+				reserves = 1
+				activate_production_methods = { "default_building_cotton_plantation" "pm_road_carts" }
 			}
-			create_building={
-				building="building_cotton_plantation"
-				add_ownership={
-					building={
-						type="building_manor_house"
-						country="c:ECU"
-						levels=1
-						region="STATE_ECU_GUAYAS"
+			create_building = {
+				building = "building_tobacco_plantation"
+				add_ownership = {
+					building = {
+						type = "building_manor_house"
+						country = "c:ECU"
+						levels = 2
+						region = "STATE_ECUADOR"
 					}
 				}
-				reserves=1
-				activate_production_methods={ "default_building_cotton_plantation" "pm_road_carts"  }
+				reserves = 1
+				activate_production_methods = { "default_building_tobacco_plantation" "pm_road_carts" }
 			}
-			create_building={
-				building="building_tobacco_plantation"
-				add_ownership={
-					building={
-						type="building_manor_house"
-						country="c:ECU"
-						levels=2
-						region="STATE_ECU_GUAYAS"
+			create_building = {
+				building = "building_port"
+				add_ownership = {
+					country = {
+						country = "c:ECU"
+						levels = 1
 					}
 				}
-				reserves=1
-				activate_production_methods={ "default_building_tobacco_plantation" "pm_road_carts"  }
+				reserves = 1
+				activate_production_methods = { "pm_basic_port" }
 			}
-			create_building={
-				building="building_port"
-				add_ownership={
-					country={
-						country="c:ECU"
-						levels=1
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					building = {
+						type = "building_financial_district"
+						country = "c:ECU"
+						levels = 1
+						region = "STATE_ECUADOR"
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_basic_port" }
-			}
-			create_building={
-				building="building_logging_camp"
-				add_ownership={
-					building={
-						type="building_financial_district"
-						country="c:ECU"
-						levels=1
-						region="STATE_ECU_GUAYAS"
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_simple_forestry" "pm_hardwood" "pm_no_equipment" "pm_road_carts"  }
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" "pm_hardwood" "pm_no_equipment" "pm_road_carts" }
 			}
 		}
 	}
-	s:STATE_ECU_AZUAY={
-		region_state:ECU={
-			create_building={
-				building="building_maize_farm"
-				add_ownership={
-					building={
-						type="building_manor_house"
-						country="c:ECU"
-						levels=1
-						region="STATE_ECU_AZUAY"
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_simple_farming" "pm_no_secondary" "pm_tools_disabled"  }
-			}
-		}
-	}
+
 	s:STATE_GUAYANA={
 		region_state:NET={
 			create_building={
@@ -994,571 +961,449 @@
 			}
 		}
 	}
-	s:STATE_CAJAMARCA={
-		region_state:NPU={
-			create_building={
-				building="building_livestock_ranch"
-				add_ownership={
-					building={
-						type="building_livestock_ranch"
-						country="c:NPU"
-						levels=1
-						region="STATE_CAJAMARCA"
+	s:STATE_CAJAMARCA = {
+		region_state:NPU = {
+			create_building = {
+				building = "building_livestock_ranch"
+				add_ownership = {
+					building = {
+						type = "building_livestock_ranch"
+						country = "c:NPU"
+						levels = 1
+						region = "STATE_CAJAMARCA"
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_open_air_stockyards" "pm_simple_ranch" "pm_standard_fences" "pm_unrefrigerated"  }
+				reserves = 1
+				activate_production_methods = { "pm_open_air_stockyards" "pm_simple_ranch" "pm_standard_fences" "pm_unrefrigerated" }
 			}
-			create_building={
-				building="building_logging_camp"
-				add_ownership={
-					building={
-						type="building_financial_district"
-						country="c:NPU"
-						levels=1
-						region="STATE_CAJAMARCA"
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					building = {
+						type = "building_financial_district"
+						country = "c:NPU"
+						levels = 1
+						region = "STATE_CAJAMARCA"
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_simple_forestry" "pm_hardwood" "pm_no_equipment" "pm_road_carts"  }
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" "pm_hardwood" "pm_no_equipment" "pm_road_carts" }
 			}
-			create_building={
-				building="building_maize_farm"
-				add_ownership={
-					building={
-						type="building_manor_house"
-						country="c:NPU"
-						levels=1
-						region="STATE_CAJAMARCA"
+			create_building = {
+				building = "building_maize_farm"
+				add_ownership = {
+					building = {
+						type = "building_manor_house"
+						country = "c:NPU"
+						region = "STATE_CAJAMARCA"
+						levels = 2
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_simple_farming" "pm_no_secondary" "pm_tools_disabled" }
+				reserves = 1
+				activate_production_methods = { "pm_simple_farming" "pm_no_secondary" "pm_tools_disabled" }
 			}
-		}
-	}
-
-	s:STATE_NP_COSTA_NORTE={
-		region_state:NPU={
-			create_building={
-				building="building_government_administration"
-				add_ownership={
-					country={
-						country="c:NPU"
-						levels=1
+			create_building = {
+				building = "building_government_administration"
+				add_ownership = {
+					country = {
+						country = "c:NPU"
+						levels = 1
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_simple_organization" "pm_religious_bureaucrats" "pm_professional_bureaucrats" }
+				reserves = 1
+				activate_production_methods = { "pm_simple_organization" "pm_religious_bureaucrats" "pm_professional_bureaucrats" }
 			}
-			create_building={
-				building="building_textile_mill"
-				add_ownership={
-					building={
-						type="building_textile_mill"
-						country="c:NPU"
-						levels=1
-						region="STATE_NP_COSTA_NORTE"
+			create_building = {
+				building = "building_textile_mill"
+				add_ownership = {
+					building = {
+						type = "building_textile_mill"
+						country = "c:NPU"
+						levels = 1
+						region = "STATE_CAJAMARCA"
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_handsewn_clothes" "pm_no_luxury_clothes" "pm_traditional_looms"  }
+				reserves = 1
+				activate_production_methods = { "pm_handsewn_clothes" "pm_no_luxury_clothes" "pm_traditional_looms" }
 			}
-			create_building={
-				building="building_cotton_plantation"
-				add_ownership={
-					building={
-						type="building_manor_house"
-						country="c:NPU"
-						levels=1
-						region="STATE_NP_COSTA_NORTE"
+			create_building = {
+				building = "building_cotton_plantation"
+				add_ownership = {
+					building = {
+						type = "building_manor_house"
+						country = "c:NPU"
+						levels = 1
+						region = "STATE_CAJAMARCA"
 					}
 				}
-				reserves=1
-				activate_production_methods={ "default_building_cotton_plantation" "pm_road_carts"  }
+				reserves = 1
+				activate_production_methods = { "default_building_cotton_plantation" "pm_road_carts" }
 			}
-			create_building={
-				building="building_barrack"
-				add_ownership={
-					country={
-						country="c:NPU"
-						levels=1
+			create_building = {
+				building = "building_barrack"
+				add_ownership = {
+					country = {
+						country = "c:NPU"
+						levels = 1
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_no_organization" }
-			}
-			create_building={
-				building="building_maize_farm"
-				add_ownership={
-					building={
-						type="building_manor_house"
-						country="c:NPU"
-						levels=1
-						region="STATE_NP_COSTA_NORTE"
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_simple_farming" "pm_no_secondary" "pm_tools_disabled" }
-			}
-		}
-	}
-	s:STATE_LIMA={
-		region_state:NPU={
-			create_building={
-				building="building_government_administration"
-				add_ownership={
-					country={
-						country="c:NPU"
-						levels=2
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_simple_organization" "pm_professional_bureaucrats" "pm_religious_bureaucrats" }
-			}
-			create_building={
-				building="building_furniture_manufactory"
-				add_ownership={
-					building={
-						type="building_financial_district"
-						country="c:NPU"
-						levels=1
-						region="STATE_LIMA"
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_handcrafted_furniture"  "pm_automation_disabled" "pm_luxury_furniture" }
-			}
-			create_building={
-				building="building_construction_sector"
-				add_ownership={
-					country={
-						country="c:NPU"
-						levels=1
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_wooden_buildings" }
-			}
-			create_building={
-				building="building_fishing_wharf"
-				add_ownership={
-					building={
-						type="building_fishing_wharf"
-						country="c:NPU"
-						levels=1
-						region="STATE_LIMA"
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
-			}
-			create_building={
-				building="building_dye_plantation"
-				add_ownership={
-					building={
-						type="building_manor_house"
-						country="c:NPU"
-						levels=2
-						region="STATE_LIMA"
-					}
-				}
-				reserves=1
-				activate_production_methods={ "default_building_dye_plantation" "pm_road_carts"  }
-			}
-			create_building={
-				building="building_barrack"
-				add_ownership={
-					country={
-						country="c:NPU"
-						levels=3
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_no_organization" }
-			}
-			create_building={
-				building="building_port"
-				add_ownership={
-					country={
-						country="c:NPU"
-						levels=1
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_basic_port" }
-			}
-			create_building={
-				building="building_logging_camp"
-				add_ownership={
-					building={
-						type="building_financial_district"
-						country="c:NPU"
-						levels=1
-						region="STATE_LIMA"
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_simple_forestry" "pm_hardwood" "pm_no_equipment" "pm_road_carts"  }
-			}
-			create_building={
-				building="building_maize_farm"
-				add_ownership={
-					building={
-						type="building_manor_house"
-						country="c:NPU"
-						levels=1
-						region="STATE_LIMA"
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_simple_farming" "pm_no_secondary" "pm_tools_disabled" }
+				reserves = 1
+				activate_production_methods = { "pm_no_organization" }
 			}
 		}
 	}
 
-	s:STATE_NP_JUNIN={
-		region_state:NPU={
-			create_building={
-				building="building_gold_mine"
-				add_ownership={
-					country={
-						country="c:NPU"
-						levels=4
+	s:STATE_LIMA = {
+		region_state:NPU = {
+			create_building = {
+				building = "building_government_administration"
+				add_ownership = {
+					country = {
+						country = "c:NPU"
+						levels = 2
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_picks_and_shovels_building_gold_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
+				reserves = 1
+				activate_production_methods = { "pm_simple_organization" "pm_professional_bureaucrats" "pm_religious_bureaucrats" }
 			}
-			create_building={
-				building="building_maize_farm"
-				add_ownership={
-					building={
-						type="building_maize_farm"
-						country="c:NPU"
-						levels=1
-						region="STATE_NP_JUNIN"
-					}
-					building={
-						type="building_manor_house"
-						country="c:NPU"
-						levels=2
-						region="STATE_NP_JUNIN"
+			create_building = {
+				building = "building_furniture_manufactory"
+				add_ownership = {
+					building = {
+						type = "building_financial_district"
+						country = "c:NPU"
+						levels = 1
+						region = "STATE_LIMA"
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_simple_farming" "pm_no_secondary" "pm_tools_disabled"  }
+				reserves = 1
+				activate_production_methods = { "pm_handcrafted_furniture" "pm_automation_disabled" "pm_luxury_furniture" }
+			}
+			create_building = {
+				building = "building_construction_sector"
+				add_ownership = {
+					country = {
+						country = "c:NPU"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_wooden_buildings" }
+			}
+			create_building = {
+				building = "building_fishing_wharf"
+				add_ownership = {
+					building = {
+						type = "building_fishing_wharf"
+						country = "c:NPU"
+						levels = 1
+						region = "STATE_LIMA"
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" "pm_unrefrigerated" }
+			}
+			create_building = {
+				building = "building_dye_plantation"
+				add_ownership = {
+					building = {
+						type = "building_manor_house"
+						country = "c:NPU"
+						levels = 2
+						region = "STATE_LIMA"
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "default_building_dye_plantation" "pm_road_carts" }
+			}
+			create_building = {
+				building = "building_barrack"
+				add_ownership = {
+					country = {
+						country = "c:NPU"
+						levels = 3
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_no_organization" }
+			}
+			create_building = {
+				building = "building_port"
+				add_ownership = {
+					country = {
+						country = "c:NPU"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_basic_port" }
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					building = {
+						type = "building_financial_district"
+						country = "c:NPU"
+						region = "STATE_LIMA"
+						levels = 2
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" "pm_hardwood" "pm_no_equipment" "pm_road_carts" }
+			}
+			create_building = {
+				building = "building_maize_farm"
+				add_ownership = {
+					building = {
+						type = "building_manor_house"
+						country = "c:NPU"
+						region = "STATE_LIMA"
+						levels = 4
+					}
+					building = {
+						type = "building_maize_farm"
+						country = "c:NPU"
+						region = "STATE_LIMA"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_farming" "pm_no_secondary" "pm_tools_disabled" }
+			}
+			create_building = {
+				building = "building_gold_mine"
+				add_ownership = {
+					country = {
+						country = "c:NPU"
+						levels = 4
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_picks_and_shovels_building_gold_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" }
 			}
 		}
 	}
 
-	s:STATE_NP_UCAYALI={
-		region_state:NPU={
-			create_building={
-				building="building_logging_camp"
-				add_ownership={
-					building={
-						type="building_financial_district"
-						country="c:NPU"
-						levels=1
-						region="STATE_NP_UCAYALI"
+	s:STATE_ICA = {
+		region_state:SPU = {
+			create_building = {
+				building = "building_dye_plantation"
+				add_ownership = {
+					building = {
+						type = "building_manor_house"
+						country = "c:SPU"
+						levels = 2
+						region = "STATE_ICA"
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_simple_forestry" "pm_hardwood" "pm_no_equipment" "pm_road_carts"  }
+				reserves = 1
+				activate_production_methods = { "default_building_dye_plantation" "pm_road_carts" }
 			}
-			create_building={
-				building="building_maize_farm"
-				add_ownership={
-					building={
-						type="building_manor_house"
-						country="c:NPU"
-						levels=1
-						region="STATE_NP_UCAYALI"
+			create_building = {
+				building = "building_vineyard"
+				add_ownership = {
+					building = {
+						type = "building_manor_house"
+						country = "c:SPU"
+						levels = 1
+						region = "STATE_ICA"
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_simple_farming" "pm_no_secondary" "pm_tools_disabled" }
+				reserves = 1
+				activate_production_methods = { "default_building_vineyard" "pm_road_carts" }
 			}
-		}
-	}
-	s:STATE_ICA={
-		region_state:SPU={
-			create_building={
-				building="building_dye_plantation"
-				add_ownership={
-					building={
-						type="building_manor_house"
-						country="c:SPU"
-						levels=2
-						region="STATE_ICA"
+			create_building = {
+				building = "building_government_administration"
+				add_ownership = {
+					country = {
+						country = "c:SPU"
+						levels = 1
 					}
 				}
-				reserves=1
-				activate_production_methods={ "default_building_dye_plantation" "pm_road_carts"  }
+				reserves = 1
+				activate_production_methods = { "pm_simple_organization" "pm_religious_bureaucrats" "pm_professional_bureaucrats" }
 			}
-			create_building={
-				building="building_vineyard"
-				add_ownership={
-					building={
-						type="building_manor_house"
-						country="c:SPU"
-						levels=1
-						region="STATE_ICA"
+			create_building = {
+				building = "building_maize_farm"
+				add_ownership = {
+					building = {
+						type = "building_manor_house"
+						country = "c:SPU"
+						region = "STATE_ICA"
+						levels = 4
 					}
 				}
-				reserves=1
-				activate_production_methods={ "default_building_vineyard" "pm_road_carts" }
+				reserves = 1
+				activate_production_methods = { "pm_simple_farming" "pm_no_secondary" "pm_tools_disabled" }
 			}
-		}
-	}
-
-	s:STATE_NP_CUSCO={
-		region_state:SPU={
-			create_building={
-				building="building_government_administration"
-				add_ownership={
-					country={
-						country="c:SPU"
-						levels=1
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					building = {
+						type = "building_financial_district"
+						country = "c:SPU"
+						levels = 1
+						region = "STATE_ICA"
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_simple_organization" "pm_religious_bureaucrats" "pm_professional_bureaucrats" }
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" "pm_no_hardwood" "pm_no_equipment" "pm_road_carts" }
 			}
-			create_building={
-				building="building_maize_farm"
-				add_ownership={
-					building={
-						type="building_manor_house"
-						country="c:SPU"
-						levels=2
-						region="STATE_NP_CUSCO"
+			create_building = {
+				building = "building_barrack"
+				add_ownership = {
+					country = {
+						country = "c:SPU"
+						levels = 3
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_simple_farming" "pm_no_secondary" "pm_tools_disabled"  }
+				reserves = 1
+				activate_production_methods = { "pm_no_organization" }
 			}
-			create_building={
-				building="building_logging_camp"
-				add_ownership={
-					building={
-						type="building_financial_district"
-						country="c:SPU"
-						levels=1
-						region="STATE_NP_CUSCO"
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_simple_forestry" "pm_no_hardwood" "pm_no_equipment" "pm_road_carts"  }
-			}
-			create_building={
-				building="building_barrack"
-				add_ownership={
-					country={
-						country="c:SPU"
-						levels=3
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_no_organization" }
-			}
-			create_building={
-				building= "building_machu_picchu"
+			create_building = {
+				building = "building_machu_picchu"
 				level = 1
 			}
+			create_building = {
+				building = "building_livestock_ranch"
+				add_ownership = {
+					building = {
+						type = "building_manor_house"
+						country = "c:SPU"
+						levels = 1
+						region = "STATE_ICA"
+					}
+					building = {
+						type = "building_livestock_ranch"
+						country = "c:SPU"
+						levels = 1
+						region = "STATE_ICA"
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_open_air_stockyards" "pm_simple_ranch" "pm_standard_fences" "pm_unrefrigerated" }
+			}
+			create_building = {
+				building = "building_tobacco_plantation"
+				add_ownership = {
+					building = {
+						type = "building_manor_house"
+						country = "c:SPU"
+						levels = 2
+						region = "STATE_ICA"
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "default_building_tobacco_plantation" "pm_road_carts" }
+			}
 		}
-	}
-
-	s:STATE_NP_AYACUCHO={
-		region_state:IQU={
-			create_building={
-				building="building_maize_farm"
-				add_ownership={
-					building={
-						type="building_manor_house"
-						country="c:IQU"
-						levels=1
-						region="STATE_NP_AYACUCHO"
+		region_state:IQU = {
+			create_building = {
+				building = "building_maize_farm"
+				add_ownership = {
+					building = {
+						type = "building_manor_house"
+						country = "c:IQU"
+						levels = 1
+						region = "STATE_ICA"
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_simple_farming" "pm_no_secondary" "pm_tools_disabled"  }
+				reserves = 1
+				activate_production_methods = { "pm_simple_farming" "pm_no_secondary" "pm_tools_disabled" }
 			}
-			create_building={
-				building="building_barrack"
-				add_ownership={
-					country={
-						country="c:IQU"
-						levels=1
+			create_building = {
+				building = "building_barrack"
+				add_ownership = {
+					country = {
+						country = "c:IQU"
+						levels = 1
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_no_organization" }
-			}
-		}
-		region_state:SPU={
-			create_building={
-				building="building_livestock_ranch"
-				add_ownership={
-					building={
-						type="building_manor_house"
-						country="c:SPU"
-						levels=1
-						region="STATE_NP_AYACUCHO"
-					}
-					building={
-						type="building_livestock_ranch"
-						country="c:SPU"
-						levels=1
-						region="STATE_NP_AYACUCHO"
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_open_air_stockyards" "pm_simple_ranch" "pm_standard_fences" "pm_unrefrigerated"  }
-			}
-			create_building={
-				building="building_tobacco_plantation"
-				add_ownership={
-					building={
-						type="building_manor_house"
-						country="c:SPU"
-						levels=2
-						region="STATE_NP_AYACUCHO"
-					}
-				}
-				reserves=1
-				activate_production_methods={ "default_building_tobacco_plantation" "pm_road_carts"  }
-			}
-			create_building={
-				building="building_maize_farm"
-				add_ownership={
-					building={
-						type="building_manor_house"
-						country="c:SPU"
-						levels=1
-						region="STATE_NP_AYACUCHO"
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_simple_farming" "pm_no_secondary" "pm_tools_disabled" }
+				reserves = 1
+				activate_production_methods = { "pm_no_organization" }
 			}
 		}
 	}
 
-	s:STATE_NP_MADRE_DE_DIOS={
-		region_state:SPU={
-			create_building={
-				building="building_maize_farm"
-				add_ownership={
-					building={
-						type="building_manor_house"
-						country="c:SPU"
-						levels=1
-						region="STATE_NP_MADRE_DE_DIOS"
+	s:STATE_AREQUIPA = {
+		region_state:SPU = {
+			create_building = {
+				building = "building_tobacco_plantation"
+				add_ownership = {
+					building = {
+						type = "building_manor_house"
+						country = "c:SPU"
+						levels = 1
+						region = "STATE_AREQUIPA"
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_simple_farming" "pm_no_secondary" "pm_tools_disabled" }
+				reserves = 1
+				activate_production_methods = { "default_building_tobacco_plantation" "pm_road_carts" }
 			}
-		}
-	}
-	s:STATE_AREQUIPA={
-		region_state:SPU={
-			create_building={
-				building="building_tobacco_plantation"
-				add_ownership={
-					building={
-						type="building_manor_house"
-						country="c:SPU"
-						levels=1
-						region="STATE_AREQUIPA"
+			create_building = {
+				building = "building_dye_plantation"
+				add_ownership = {
+					building = {
+						type = "building_manor_house"
+						country = "c:SPU"
+						levels = 1
+						region = "STATE_AREQUIPA"
 					}
 				}
-				reserves=1
-				activate_production_methods={ "default_building_tobacco_plantation" "pm_road_carts"  }
+				reserves = 1
+				activate_production_methods = { "default_building_dye_plantation" "pm_road_carts" }
 			}
-			create_building={
-				building="building_dye_plantation"
-				add_ownership={
-					building={
-						type="building_manor_house"
-						country="c:SPU"
-						levels=1
-						region="STATE_AREQUIPA"
+			create_building = {
+				building = "building_barrack"
+				add_ownership = {
+					country = {
+						country = "c:SPU"
+						levels = 1
 					}
 				}
-				reserves=1
-				activate_production_methods={ "default_building_dye_plantation" "pm_road_carts"  }
+				reserves = 1
+				activate_production_methods = { "pm_no_organization" }
 			}
-			create_building={
-				building="building_barrack"
-				add_ownership={
-					country={
-						country="c:SPU"
-						levels=1
+			create_building = {
+				building = "building_maize_farm"
+				add_ownership = {
+					building = {
+						type = "building_manor_house"
+						country = "c:SPU"
+						region = "STATE_AREQUIPA"
+						levels = 3
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_no_organization" }
+				reserves = 1
+				activate_production_methods = { "pm_simple_farming" "pm_no_secondary" "pm_tools_disabled" }
 			}
-			create_building={
-				building="building_maize_farm"
-				add_ownership={
-					building={
-						type="building_manor_house"
-						country="c:SPU"
-						levels=1
-						region="STATE_AREQUIPA"
+			create_building = {
+				building = "building_port"
+				add_ownership = {
+					country = {
+						country = "c:SPU"
+						levels = 1
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_simple_farming" "pm_no_secondary" "pm_tools_disabled" }
+				reserves = 1
+				activate_production_methods = { "pm_basic_port" }
 			}
-			create_building={
-				building="building_port"
-				add_ownership={
-					country={
-						country="c:SPU"
-						levels=1
+			create_building = {
+				building = "building_livestock_ranch"
+				add_ownership = {
+					building = {
+						type = "building_manor_house"
+						country = "c:SPU"
+						levels = 1
+						region = "STATE_AREQUIPA"
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_basic_port" }
+				reserves = 1
+				activate_production_methods = { "pm_open_air_stockyards" "pm_simple_ranch" "pm_standard_fences" "pm_unrefrigerated" }
 			}
 		}
 	}
 
-	s:STATE_NP_PUNO={
-		region_state:SPU={
-			create_building={
-				building="building_livestock_ranch"
-				add_ownership={
-					building={
-						type="building_manor_house"
-						country="c:SPU"
-						levels=1
-						region="STATE_NP_PUNO"
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_open_air_stockyards" "pm_simple_ranch" "pm_standard_fences" "pm_unrefrigerated"  }
-			}
-			create_building={
-				building="building_maize_farm"
-				add_ownership={
-					building={
-						type="building_manor_house"
-						country="c:SPU"
-						levels=2
-						region="STATE_NP_PUNO"
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_simple_farming" "pm_no_secondary" "pm_tools_disabled" }
-			}
-		}
-	}
 	s:STATE_URUGUAY={
 		region_state:URU={
 			create_building={
@@ -1781,111 +1626,108 @@
 	}
 	s:STATE_BUENOS_AIRES = {
 		region_state:ARG = {
-			create_building={
-				building="building_government_administration"
-				add_ownership={
-					country={
-						country="c:ARG"
-						levels=2
+			create_building = {
+				building = "building_government_administration"
+				add_ownership = {
+					country = {
+						country = "c:ARG"
+						levels = 2
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_horizontal_drawer_cabinets" "pm_religious_bureaucrats" "pm_professional_bureaucrats" }
+				reserves = 1
+				activate_production_methods = { "pm_horizontal_drawer_cabinets" "pm_religious_bureaucrats" "pm_professional_bureaucrats" }
 			}
-			create_building={
-				building="building_shipyard"
-				add_ownership={
-					building={
-						type="building_financial_district"
-						country="c:ARG"
-						levels=1
-						region="STATE_BUENOS_AIRES"
+			create_building = {
+				building = "building_shipyard"
+				add_ownership = {
+					building = {
+						type = "building_financial_district"
+						country = "c:ARG"
+						levels = 1
+						region = "STATE_BUENOS_AIRES"
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_basic_shipbuilding"  }
+				reserves = 1
+				activate_production_methods = { "pm_basic_shipbuilding" }
 			}
-			create_building={
-				building="building_trade_center"
-				activate_production_methods={ "pm_trade_center_trade_quantity_normal" }
-				add_ownership={
-					building={
-						type="building_trade_center"
-						country="c:ARG"
-						levels=1
-						region="STATE_BUENOS_AIRES"
+			create_building = {
+				building = "building_trade_center"
+				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
+				add_ownership = {
+					building = {
+						type = "building_trade_center"
+						country = "c:ARG"
+						levels = 1
+						region = "STATE_BUENOS_AIRES"
 					}
 				}
-				reserves=1
+				reserves = 1
 			}
-			create_building={
-				building="building_tooling_workshop"
-				add_ownership={
-					building={
-						type="building_tooling_workshop"
-						country="c:ARG"
-						levels=1
-						region="STATE_BUENOS_AIRES"
+			create_building = {
+				building = "building_tooling_workshop"
+				add_ownership = {
+					building = {
+						type = "building_tooling_workshop"
+						country = "c:ARG"
+						levels = 1
+						region = "STATE_BUENOS_AIRES"
 					}
 				}
-				subsidized=yes
-				reserves=1
-				activate_production_methods={ "pm_crude_tools" "pm_automation_disabled"  }
+				subsidized = yes
+				reserves = 1
+				activate_production_methods = { "pm_crude_tools" "pm_automation_disabled" }
 			}
-			create_building={
-				building="building_fishing_wharf"
-				add_ownership={
-					building={
-						type="building_fishing_wharf"
-						country="c:ARG"
-						levels=1
-						region="STATE_BUENOS_AIRES"
+			create_building = {
+				building = "building_fishing_wharf"
+				add_ownership = {
+					building = {
+						type = "building_fishing_wharf"
+						country = "c:ARG"
+						levels = 1
+						region = "STATE_BUENOS_AIRES"
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
+				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" "pm_unrefrigerated" }
 			}
-			create_building={
-				building="building_port"
-				add_ownership={
-					country={
-						country="c:ARG"
-						levels=1
+			create_building = {
+				building = "building_port"
+				add_ownership = {
+					country = {
+						country = "c:ARG"
+						levels = 1
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_basic_port" }
+				reserves = 1
+				activate_production_methods = { "pm_basic_port" }
 			}
-			create_building={
-				building="building_naval_administration"
-				add_ownership={
-					country={
-						country="c:ARG"
-						levels=1
+			create_building = {
+				building = "building_naval_administration"
+				add_ownership = {
+					country = {
+						country = "c:ARG"
+						levels = 1
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_simple_sailor_recruitment" }
+				reserves = 1
+				activate_production_methods = { "pm_simple_sailor_recruitment" }
 			}
-		}
-	}
-	s:STATE_ARG_SOUTH_BUENOS_AIRES = {
-		region_state:ARG = {
-			create_building={
-				building="building_livestock_ranch"
-				add_ownership={
-					building={
-						type="building_manor_house"
-						country="c:ARG"
-						levels=1
-						region="STATE_ARG_SOUTH_BUENOS_AIRES"
+			create_building = {
+				building = "building_livestock_ranch"
+				add_ownership = {
+					building = {
+						type = "building_manor_house"
+						country = "c:ARG"
+						levels = 1
+						region = "STATE_BUENOS_AIRES"
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_open_air_stockyards" "pm_simple_ranch" "pm_standard_fences" "pm_unrefrigerated"  }
+				reserves = 1
+				activate_production_methods = { "pm_open_air_stockyards" "pm_simple_ranch" "pm_standard_fences" "pm_unrefrigerated" }
 			}
 		}
 	}
+
 	s:STATE_PATAGONIA={
 		region_state:THL={
 		}
@@ -1894,36 +1736,35 @@
 	}
 	s:STATE_RIO_NEGRO = {
 		region_state:ARG = {
-			create_building={
-				building="building_vineyard"
-				add_ownership={
-					building={
-						type="building_manor_house"
-						country="c:ARG"
-						levels=1
-						region="STATE_RIO_NEGRO"
+			create_building = {
+				building = "building_vineyard"
+				add_ownership = {
+					building = {
+						type = "building_manor_house"
+						country = "c:ARG"
+						levels = 1
+						region = "STATE_RIO_NEGRO"
 					}
 				}
-				reserves=1
-				activate_production_methods={ "default_building_vineyard" "pm_road_carts" }
+				reserves = 1
+				activate_production_methods = { "default_building_vineyard" "pm_road_carts" }
 			}
-			create_building={
-				building="building_copper_mine"
-				add_ownership={
-					building={
-						type="building_financial_district"
-						country="c:ARG"
-						levels=1
-						region="STATE_RIO_NEGRO"
+			create_building = {
+				building = "building_copper_mine"
+				add_ownership = {
+					building = {
+						type = "building_financial_district"
+						country = "c:ARG"
+						levels = 1
+						region = "STATE_RIO_NEGRO"
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_picks_and_shovels_building_copper_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
+				reserves = 1
+				activate_production_methods = { "pm_picks_and_shovels_building_copper_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" }
 			}
 		}
 	}
-	s:STATE_ARG_WESTERN_PAMPAS = {
-	}
+
 	s:STATE_LA_PAMPA={
 		region_state:ARG={
 			create_building={
@@ -1980,88 +1821,78 @@
 	}
 	s:STATE_SANTA_FE = {
 		region_state:ARG = {
-			create_building={
-				building="building_furniture_manufactory"
-				add_ownership={
-					building={
-						type="building_financial_district"
-						country="c:ARG"
-						levels=1
-						region="STATE_BUENOS_AIRES"
+			create_building = {
+				building = "building_furniture_manufactory"
+				add_ownership = {
+					building = {
+						type = "building_financial_district"
+						country = "c:ARG"
+						levels = 1
+						region = "STATE_BUENOS_AIRES"
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_handcrafted_furniture" "pm_no_luxuries" "pm_automation_disabled"  }
+				reserves = 1
+				activate_production_methods = { "pm_handcrafted_furniture" "pm_no_luxuries" "pm_automation_disabled" }
 			}
-			create_building={
-				building="building_logging_camp"
-				add_ownership={
-					building={
-						type="building_logging_camp"
-						country="c:ARG"
-						levels=1
-						region="STATE_SANTA_FE"
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					building = {
+						type = "building_logging_camp"
+						country = "c:ARG"
+						region = "STATE_SANTA_FE"
+						levels = 1
+					}
+					building = {
+						type = "building_financial_district"
+						country = "c:ARG"
+						region = "STATE_BUENOS_AIRES"
+						levels = 1
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_saw_mills" "pm_no_hardwood" "pm_no_equipment" "pm_road_carts"  }
+				reserves = 1
+				activate_production_methods = { "pm_saw_mills" "pm_no_hardwood" "pm_no_equipment" "pm_road_carts" }
 			}
-			create_building={
-				building="building_wheat_farm"
-				add_ownership={
-					building={
-						type="building_manor_house"
-						country="c:ARG"
-						levels=1
-						region="STATE_SANTA_FE"
+			create_building = {
+				building = "building_wheat_farm"
+				add_ownership = {
+					building = {
+						type = "building_manor_house"
+						country = "c:ARG"
+						levels = 1
+						region = "STATE_SANTA_FE"
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_simple_farming" "pm_no_secondary"  "pm_tools_disabled" }
+				reserves = 1
+				activate_production_methods = { "pm_simple_farming" "pm_no_secondary" "pm_tools_disabled" }
 			}
-		}
-	}
-	s:STATE_ARG_ENTRE_RIOS = {
-		region_state:ARG = {
-			create_building={
-				building="building_logging_camp"
-				add_ownership={
-					building={
-						type="building_financial_district"
-						country="c:ARG"
-						levels=1
-						region="STATE_BUENOS_AIRES"
+			create_building = {
+				building = "building_livestock_ranch"
+				add_ownership = {
+					building = {
+						type = "building_livestock_ranch"
+						country = "c:ARG"
+						levels = 1
+						region = "STATE_SANTA_FE"
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_saw_mills" "pm_no_hardwood" "pm_no_equipment" "pm_road_carts"  }
+				reserves = 1
+				activate_production_methods = { "pm_open_air_stockyards" "pm_simple_ranch" "pm_standard_fences" "pm_unrefrigerated" }
 			}
-			create_building={
-				building="building_livestock_ranch"
-				add_ownership={
-					building={
-						type="building_livestock_ranch"
-						country="c:ARG"
-						levels=1
-						region="STATE_ARG_ENTRE_RIOS"
+			create_building = {
+				building = "building_port"
+				add_ownership = {
+					country = {
+						country = "c:ARG"
+						levels = 1
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_open_air_stockyards" "pm_simple_ranch" "pm_standard_fences" "pm_unrefrigerated"  }
-			}
-			create_building={
-				building="building_port"
-				add_ownership={
-					country={
-						country="c:ARG"
-						levels=1
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_basic_port" }
+				reserves = 1
+				activate_production_methods = { "pm_basic_port" }
 			}
 		}
 	}
+
 	s:STATE_CORRIENTES={
 		region_state:ARG={
 			create_building={
@@ -2152,260 +1983,243 @@
 		region_state:ARG={
 		}
 	}
-	s:STATE_CHL_NORTE_CHICO = {
-		region_state:CHL = {
-			create_building={
-				building="building_gold_mine"
-				add_ownership={
-					country={
-						country="c:CHL"
-						levels=3
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_picks_and_shovels_building_gold_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
-			}
-			create_building={
-				building="building_iron_mine"
-				add_ownership={
-					building={
-						type="building_financial_district"
-						country="c:CHL"
-						levels=1
-						region="STATE_CHL_NORTE_CHICO"
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_picks_and_shovels_building_iron_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
-			}
-			create_building={
-				building="building_copper_mine"
-				add_ownership={
-					building={
-						type="building_financial_district"
-						country="c:CHL"
-						levels=1
-						region="STATE_CHL_NORTE_CHICO"
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_picks_and_shovels_building_copper_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
-			}
-		}
-	}
+
 	s:STATE_SANTIAGO = {
 		region_state:CHL = {
-			create_building={
-				building="building_government_administration"
-				add_ownership={
-					country={
-						country="c:CHL"
-						levels=4
+			create_building = {
+				building = "building_government_administration"
+				add_ownership = {
+					country = {
+						country = "c:CHL"
+						levels = 4
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_simple_organization" "pm_religious_bureaucrats" "pm_professional_bureaucrats" }
+				reserves = 1
+				activate_production_methods = { "pm_simple_organization" "pm_religious_bureaucrats" "pm_professional_bureaucrats" }
 			}
-			create_building={
-				building="building_shipyard"
-				add_ownership={
-					building={
-						type="building_financial_district"
-						country="c:CHL"
-						levels=1
-						region="STATE_SANTIAGO"
+			create_building = {
+				building = "building_shipyard"
+				add_ownership = {
+					building = {
+						type = "building_financial_district"
+						country = "c:CHL"
+						levels = 1
+						region = "STATE_SANTIAGO"
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_basic_shipbuilding"  }
+				reserves = 1
+				activate_production_methods = { "pm_basic_shipbuilding" }
 			}
-			create_building={
-				building="building_trade_center"
-				activate_production_methods={ "pm_trade_center_trade_quantity_normal" }
-				add_ownership={
-					building={
-						type="building_trade_center"
-						country="c:CHL"
-						levels=2
-						region="STATE_SANTIAGO"
+			create_building = {
+				building = "building_trade_center"
+				activate_production_methods = { "pm_trade_center_trade_quantity_normal" }
+				add_ownership = {
+					building = {
+						type = "building_trade_center"
+						country = "c:CHL"
+						levels = 2
+						region = "STATE_SANTIAGO"
 					}
 				}
-				reserves=1
+				reserves = 1
 			}
-			create_building={
-				building="building_vineyard"
-				add_ownership={
-					building={
-						type="building_vineyard"
-						country="c:CHL"
-						levels=1
-						region="STATE_SANTIAGO"
+			create_building = {
+				building = "building_vineyard"
+				add_ownership = {
+					building = {
+						type = "building_vineyard"
+						country = "c:CHL"
+						levels = 1
+						region = "STATE_SANTIAGO"
 					}
 				}
-				reserves=1
-				activate_production_methods={ "default_building_vineyard" "pm_road_carts"  }
+				reserves = 1
+				activate_production_methods = { "default_building_vineyard" "pm_road_carts" }
 			}
-			create_building={
-				building="building_tooling_workshop"
-				add_ownership={
-					building={
-						type="building_tooling_workshop"
-						country="c:CHL"
-						levels=1
-						region="STATE_SANTIAGO"
+			create_building = {
+				building = "building_tooling_workshop"
+				add_ownership = {
+					building = {
+						type = "building_tooling_workshop"
+						country = "c:CHL"
+						levels = 1
+						region = "STATE_SANTIAGO"
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_pig_iron" "pm_automation_disabled"  }
+				reserves = 1
+				activate_production_methods = { "pm_pig_iron" "pm_automation_disabled" }
 			}
-			create_building={
-				building="building_wheat_farm"
-				add_ownership={
-					building={
-						type="building_wheat_farm"
-						country="c:CHL"
-						levels=1
-						region="STATE_SANTIAGO"
+			create_building = {
+				building = "building_wheat_farm"
+				add_ownership = {
+					building = {
+						type = "building_wheat_farm"
+						country = "c:CHL"
+						levels = 1
+						region = "STATE_SANTIAGO"
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_simple_farming" "pm_no_secondary" "pm_tools_disabled"  }
+				reserves = 1
+				activate_production_methods = { "pm_simple_farming" "pm_no_secondary" "pm_tools_disabled" }
 			}
-			create_building={
-				building="building_port"
-				add_ownership={
-					country={
-						country="c:CHL"
-						levels=1
+			create_building = {
+				building = "building_port"
+				add_ownership = {
+					country = {
+						country = "c:CHL"
+						levels = 1
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_basic_port" }
+				reserves = 1
+				activate_production_methods = { "pm_basic_port" }
 			}
-			create_building={
-				building="building_naval_administration"
-				add_ownership={
-					country={
-						country="c:CHL"
-						levels=1
+			create_building = {
+				building = "building_naval_administration"
+				add_ownership = {
+					country = {
+						country = "c:CHL"
+						levels = 1
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_simple_sailor_recruitment" }
+				reserves = 1
+				activate_production_methods = { "pm_simple_sailor_recruitment" }
 			}
-		}
-	}
-	s:STATE_CHL_COLCHAGUA_MAULE = {
-		region_state:CHL = {
-			create_building={
-				building="building_wheat_farm"
-				add_ownership={
-					building={
-						type="building_wheat_farm"
-						country="c:CHL"
-						levels=1
-						region="STATE_CHL_COLCHAGUA_MAULE"
+			create_building = {
+				building = "building_gold_mine"
+				add_ownership = {
+					country = {
+						country = "c:CHL"
+						levels = 3
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_simple_farming" "pm_no_secondary" "pm_tools_disabled"  }
+				reserves = 1
+				activate_production_methods = { "pm_picks_and_shovels_building_gold_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" }
 			}
-			create_building={
-				building="building_livestock_ranch"
-				add_ownership={
-					building={
-						type="building_manor_house"
-						country="c:CHL"
-						levels=1
-						region="STATE_CHL_COLCHAGUA_MAULE"
+			create_building = {
+				building = "building_iron_mine"
+				add_ownership = {
+					building = {
+						type = "building_financial_district"
+						country = "c:CHL"
+						levels = 1
+						region = "STATE_SANTIAGO"
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_open_air_stockyards" "pm_simple_ranch" "pm_standard_fences" "pm_unrefrigerated"  }
+				reserves = 1
+				activate_production_methods = { "pm_picks_and_shovels_building_iron_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" }
 			}
-			create_building={
-				building="building_tobacco_plantation"
-				add_ownership={
-					building={
-						type="building_manor_house"
-						country="c:CHL"
-						levels=1
-						region="STATE_CHL_COLCHAGUA_MAULE"
+			create_building = {
+				building = "building_copper_mine"
+				add_ownership = {
+					building = {
+						type = "building_financial_district"
+						country = "c:CHL"
+						levels = 1
+						region = "STATE_SANTIAGO"
 					}
 				}
-				reserves=1
-				activate_production_methods={ "default_building_tobacco_plantation" "pm_road_carts"  }
+				reserves = 1
+				activate_production_methods = { "pm_picks_and_shovels_building_copper_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" }
 			}
 		}
 	}
-	s:STATE_CHL_BIOBIO = {
-		region_state:CHL = {
-			create_building={
-				building="building_port"
-				add_ownership={
-					country={
-						country="c:CHL"
-						levels=1
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_basic_port" }
-			}
-			create_building={
-				building="building_coal_mine"
-				add_ownership={
-					building={
-						type="building_financial_district"
-						country="c:CHL"
-						levels=1
-						region="STATE_CHL_BIOBIO"
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_picks_and_shovels_building_coal_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
-			}
-			create_building={
-				building="building_fishing_wharf"
-				add_ownership={
-					building={
-						type="building_fishing_wharf"
-						country="c:CHL"
-						levels=1
-						region="STATE_CHL_BIOBIO"
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated" }
-			}
-		}
-	}
+
 	s:STATE_LOS_RIOS = {
 		region_state:CHL = {
-			create_building={
-				building="building_livestock_ranch"
-				add_ownership={
-					building={
-						type="building_livestock_ranch"
-						country="c:CHL"
-						levels=1
-						region="STATE_LOS_RIOS"
+			create_building = {
+				building = "building_livestock_ranch"
+				add_ownership = {
+					building = {
+						type = "building_livestock_ranch"
+						country = "c:CHL"
+						region = "STATE_LOS_RIOS"
+						levels = 1
+					}
+					building = {
+						type = "building_manor_house"
+						country = "c:CHL"
+						region = "STATE_LOS_RIOS"
+						levels = 1
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_open_air_stockyards" "pm_simple_ranch" "pm_standard_fences" "pm_unrefrigerated"  }
+				reserves = 1
+				activate_production_methods = { "pm_open_air_stockyards" "pm_simple_ranch" "pm_standard_fences" "pm_unrefrigerated" }
 			}
-			create_building={
-				building="building_logging_camp"
-				add_ownership={
-					building={
-						type="building_financial_district"
-						country="c:CHL"
-						levels=2
-						region="STATE_LOS_RIOS"
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					building = {
+						type = "building_financial_district"
+						country = "c:CHL"
+						levels = 2
+						region = "STATE_LOS_RIOS"
 					}
 				}
-				reserves=1
-				activate_production_methods={ "pm_saw_mills" "pm_no_hardwood" "pm_no_equipment" "pm_road_carts"  }
+				reserves = 1
+				activate_production_methods = { "pm_saw_mills" "pm_no_hardwood" "pm_no_equipment" "pm_road_carts" }
+			}
+			create_building = {
+				building = "building_wheat_farm"
+				add_ownership = {
+					building = {
+						type = "building_wheat_farm"
+						country = "c:CHL"
+						levels = 1
+						region = "STATE_LOS_RIOS"
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_farming" "pm_no_secondary" "pm_tools_disabled" }
+			}
+			create_building = {
+				building = "building_tobacco_plantation"
+				add_ownership = {
+					building = {
+						type = "building_manor_house"
+						country = "c:CHL"
+						levels = 1
+						region = "STATE_LOS_RIOS"
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "default_building_tobacco_plantation" "pm_road_carts" }
+			}
+			create_building = {
+				building = "building_port"
+				add_ownership = {
+					country = {
+						country = "c:CHL"
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_basic_port" }
+			}
+			create_building = {
+				building = "building_coal_mine"
+				add_ownership = {
+					building = {
+						type = "building_financial_district"
+						country = "c:CHL"
+						levels = 1
+						region = "STATE_LOS_RIOS"
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_picks_and_shovels_building_coal_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" }
+			}
+			create_building = {
+				building = "building_fishing_wharf"
+				add_ownership = {
+					building = {
+						type = "building_fishing_wharf"
+						country = "c:CHL"
+						levels = 1
+						region = "STATE_LOS_RIOS"
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_fishing" "pm_unrefrigerated" }
 			}
 		}
 	}

@@ -41,7 +41,7 @@ tests = {
         success = {
             s:STATE_LIMA.region_state:NPU ?= { has_state_trait = state_trait_sar_humboldt_current }
             s:STATE_ANTOFAGASTA.region_state:BOL ?= { has_state_trait = state_trait_sar_humboldt_current }
-            s:STATE_CHL_BIOBIO.region_state:CHL ?= { has_state_trait = state_trait_sar_humboldt_current has_building = building_fishing_wharf }
+            s:STATE_LOS_RIOS.region_state:CHL ?= { has_state_trait = state_trait_sar_humboldt_transition has_building = building_fishing_wharf }
         }
         fail = { game_date >= 1836.1.8 }
     }

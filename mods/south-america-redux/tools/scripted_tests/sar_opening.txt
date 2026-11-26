@@ -21,7 +21,7 @@ tests = {
 
     sar_ucayali_starts_with_maize = {
         success = {
-            s:STATE_NP_UCAYALI.region_state:NPU ?= { has_building = building_maize_farm }
+            s:STATE_LIMA.region_state:NPU ?= { has_building = building_maize_farm }
         }
         fail = { game_date >= 1836.1.8 }
     }

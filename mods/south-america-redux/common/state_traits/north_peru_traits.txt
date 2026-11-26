@@ -28,7 +28,11 @@ state_trait_np_ucayali_river = {
     icon = "gfx/interface/icons/state_trait_icons/river.dds"
 
     modifier = {
+        # Scale the former Ucayali rainforest to its share of Lima's provinces.
         state_infrastructure_add = 6
+        goods_output_hardwood_mult = 0.12
+        state_construction_mult = -0.14
+        state_infrastructure_mult = -0.14
     }
 }
 
@@ -62,6 +66,10 @@ state_trait_np_madre_de_dios_river = {
     icon = "gfx/interface/icons/state_trait_icons/river.dds"
 
     modifier = {
+        # Scale the former Madre de Dios rainforest to its share of Ica's provinces.
         state_infrastructure_add = 5
+        goods_output_hardwood_mult = 0.07
+        state_construction_mult = -0.08
+        state_infrastructure_mult = -0.08
     }
 }

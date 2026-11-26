@@ -1,12 +1,4 @@
-﻿is_ecuador_core_state_region = {
-    OR = {
-        state_region = s:STATE_ECUADOR
-        state_region = s:STATE_ECU_GUAYAS
-        state_region = s:STATE_ECU_AZUAY
-    }
-}
-
-np_can_file_pastaza_claim = {
+﻿np_can_file_pastaza_claim = {
     c:PEU ?= this
     is_subject = no
     NOT = { has_global_variable = np_pastaza_claim_filed }
@@ -14,15 +6,8 @@ np_can_file_pastaza_claim = {
     # Require the Peru formation states and Peru’s share of Loreto–Pastaza.
     owns_entire_state_region = STATE_LIMA
     owns_entire_state_region = STATE_CAJAMARCA
-    owns_entire_state_region = STATE_NP_COSTA_NORTE
-    owns_entire_state_region = STATE_NP_JUNIN
-    owns_entire_state_region = STATE_NP_UCAYALI
     owns_entire_state_region = STATE_ICA
-    owns_entire_state_region = STATE_NP_CUSCO
-    owns_entire_state_region = STATE_NP_AYACUCHO
-    owns_entire_state_region = STATE_NP_MADRE_DE_DIOS
     owns_entire_state_region = STATE_AREQUIPA
-    owns_entire_state_region = STATE_NP_PUNO
     owns_entire_state_region = STATE_TARAPACA
     exists = s:STATE_PASTAZA.region_state:PEU
     exists = s:STATE_PASTAZA.region_state:ECU

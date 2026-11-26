@@ -1,64 +1,28 @@
 ﻿STATE_ECUADOR = {
     id = 351
     subsistence_building = "building_subsistence_farm"
-    provinces = { "x071415" "x1B533D" "x248C22" "x3C5C5E" "x464276" "x55DF94" "x71A577" "x755FE4" "x7EC991" "x92111D" "xAAA314" "xB37B33" "xB8908A" "xBC2EA9" "xBCA8C3" "xC48C3C" "xC734B8" "xCC826C" "xDAEE9F" "xF36B5E" "xF5B8CC" "xFD39FD" }
-    traits = { "state_trait_andes" }
-    city = "x92111D"
-    farm = "xFD39FD"
-    mine = "x55DF94"
-    wood = "x7EC991"
-    arable_land = 28
-    arable_resources = { "building_maize_farm" "building_wheat_farm" "building_livestock_ranch" "building_coffee_plantation" }
-    capped_resources = {
-        building_logging_camp = 5
-    }
-    resource = {
-        type = "building_rubber_plantation"
-        undiscovered_amount = 8
-    }
-}
-
-STATE_ECU_GUAYAS = {
-    id = 2129
-    subsistence_building = "building_subsistence_farm"
-    provinces = { "x0582C9" "x08149E" "x15959C" "x29EE91" "x2F44A7" "x5A704F" "x60C210" "x697D35" "x6ECA62" "x98A7D9" "xC00050" "xC8F0FB" "xC962DE" "xEB4AA0" "xFF2114" }
+    provinces = { "x0582C9" "x071415" "x08149E" "x10BCFE" "x15959C" "x1A243F" "x1B533D" "x248C22" "x29EE91" "x2F44A7" "x3C5C5E" "x4000D0" "x459CD5" "x464276" "x55DF94" "x5A704F" "x60C210" "x697D35" "x6D9C0C" "x6ECA62" "x71A577" "x755FE4" "x7DCF6B" "x7EC991" "x8D6B95" "x92111D" "x98A7D9" "x9C2C85" "xAAA314" "xB37B33" "xB8908A" "xBC2EA9" "xBCA8C3" "xC00050" "xC08050" "xC48C3C" "xC734B8" "xC8F0FB" "xC962DE" "xCC826C" "xDAEE9F" "xE3A387" "xE873F1" "xE9C0F3" "xEB4AA0" "xF36B5E" "xF5B8CC" "xFD39FD" "xFF2114" }
     impassable = { "x6ECA62" }
-    traits = { "state_trait_la_costa" }
-    city = "x5A704F"
-    port = "x5A704F"
-    farm = "x29EE91"
-    mine = "xC8F0FB"
-    wood = "x0582C9"
-    arable_land = 30
-    arable_resources = { "building_maize_farm" "building_livestock_ranch" "building_coffee_plantation" "building_cotton_plantation" "building_dye_plantation" "building_tobacco_plantation" "building_sugar_plantation" "building_banana_plantation" }
+    traits = { "state_trait_andes" "state_trait_la_costa" }
+    city = "x92111D"
+    port = "x0582C9"
+    farm = "x5A704F"
+    mine = "x9C2C85"
+    wood = "x7EC991"
+    arable_land = 70
+    arable_resources = { "building_maize_farm" "building_wheat_farm" "building_livestock_ranch" "building_coffee_plantation" "building_cotton_plantation" "building_dye_plantation" "building_tobacco_plantation" "building_sugar_plantation" "building_banana_plantation" }
     capped_resources = {
+        building_logging_camp = 14
         building_iron_mine = 30
-        building_logging_camp = 6
         building_fishing_wharf = 6
         building_whaling_station = 4
-    }
-    naval_exit_id = 3024
-}
-
-STATE_ECU_AZUAY = {
-    id = 2130
-    subsistence_building = "building_subsistence_farm"
-    provinces = { "x10BCFE" "x1A243F" "x4000D0" "x459CD5" "x6D9C0C" "x7DCF6B" "x8D6B95" "x9C2C85" "xC08050" "xE3A387" "xE873F1" "xE9C0F3" }
-    traits = { "state_trait_andes" }
-    city = "x9C2C85"
-    farm = "x4000D0"
-    mine = "xE3A387"
-    wood = "x6D9C0C"
-    arable_land = 12
-    arable_resources = { "building_maize_farm" "building_wheat_farm" "building_livestock_ranch" "building_coffee_plantation" "building_sugar_plantation" "building_tobacco_plantation" }
-    capped_resources = {
         building_coal_mine = 28
-        building_logging_camp = 3
     }
     resource = {
-        type = "building_rubber_plantation"
-        undiscovered_amount = 4
+        type = building_rubber_plantation
+        undiscovered_amount = 12
     }
+    naval_exit_id = 3024
 }
 
 STATE_GUAYANA = {
@@ -432,224 +396,104 @@ STATE_POTOSI = {
 STATE_CAJAMARCA = {
     id = 366
     subsistence_building = "building_subsistence_farm"
-    provinces = { "x069581" "x1D15F7" "x1FAA35" "x215FF5" "x2ACF46" "x49AE7D" "x53C9A1" "x54BF7F" "x66279A" "x6EDBA1" "x769175" "x8170A2" "x8D62E6" "xA33231" "xA6A663" "xAD65A3" "xB26C25" "xC8294A" "xD57EEE" "xDC3D44" "xE709F8" "xE8C4B9" "xEF024D" }
-    traits = { "state_trait_andes" }
-    city = "xDC3D44"
-    farm = "xC8294A"
-    mine = "x49AE7D"
-    wood = "x8D62E6"
-    arable_land = 31
-    arable_resources = { "building_maize_farm" "building_livestock_ranch" "building_coffee_plantation" "building_tobacco_plantation" "building_banana_plantation" }
-    capped_resources = {
-        building_logging_camp = 4
-        building_coal_mine = 12
-        building_lead_mine = 8
-    }
-    resource = {
-        type = "building_gold_field"
-        depleted_type = "building_gold_mine"
-        undiscovered_amount = 4
-    }
-    min_cold_effect = 0.06
-    max_cold_effect = 0.20
-}
-
-STATE_NP_COSTA_NORTE = {
-    id = 2123
-    subsistence_building = "building_subsistence_farm"
-    provinces = { "x08FB24" "x2A7F60" "x2E0608" "x3EA1E4" "x4080D0" "x4CD5E4" "x5C955D" "x5ED420" "xC000D0" "xD12A1F" "xF91A3D" }
-    traits = { "state_trait_np_northern_coastal_valleys" "state_trait_sar_humboldt_current" }
+    provinces = { "x069581" "x08FB24" "x1D15F7" "x1FAA35" "x215FF5" "x2A7F60" "x2ACF46" "x2E0608" "x3EA1E4" "x4080D0" "x49AE7D" "x4CD5E4" "x53C9A1" "x54BF7F" "x5C955D" "x5ED420" "x66279A" "x6EDBA1" "x769175" "x8170A2" "x8D62E6" "xA33231" "xA6A663" "xAD65A3" "xB26C25" "xC000D0" "xC8294A" "xD12A1F" "xD57EEE" "xDC3D44" "xE709F8" "xE8C4B9" "xEF024D" "xF91A3D" }
+    traits = { "state_trait_andes" "state_trait_np_northern_coastal_valleys" "state_trait_sar_humboldt_current" }
     city = "x2E0608"
     port = "xF91A3D"
     farm = "xC000D0"
-    mine = "x2A7F60"
-    wood = "xD12A1F"
-    arable_land = 38
-    arable_resources = { "building_maize_farm" "building_livestock_ranch" "building_cotton_plantation" "building_dye_plantation" "building_tobacco_plantation" "building_sugar_plantation" "building_banana_plantation" }
+    mine = "xDC3D44"
+    wood = "x8D62E6"
+    arable_land = 69
+    arable_resources = { "building_maize_farm" "building_livestock_ranch" "building_coffee_plantation" "building_tobacco_plantation" "building_banana_plantation" "building_cotton_plantation" "building_dye_plantation" "building_sugar_plantation" }
     capped_resources = {
-        building_logging_camp = 3
-        building_coal_mine = 4
+        building_logging_camp = 7
+        building_coal_mine = 16
+        building_lead_mine = 8
         building_whaling_station = 3
         building_fishing_wharf = 7
     }
     resource = {
-        type = "building_oil_rig"
+        type = building_gold_field
+        depleted_type = building_gold_mine
+        undiscovered_amount = 4
+    }
+    resource = {
+        type = building_oil_rig
         undiscovered_amount = 20
     }
     naval_exit_id = 3024
+    min_cold_effect = 0.06
+    max_cold_effect = 0.20
 }
 
 STATE_LIMA = {
     id = 367
     subsistence_building = "building_subsistence_farm"
-    provinces = { "x187234" "x20C0B0" "x5E4494" "x60C030" "x6BEF27" "x91B0BF" "x928ED8" }
-    traits = { "state_trait_np_callao_bay" "state_trait_sar_humboldt_current" }
+    provinces = { "x03B9CB" "x05FB9B" "x0B1EE1" "x131D6D" "x187234" "x20C0B0" "x25CF2A" "x26F77F" "x2AFF79" "x2B7493" "x3060D7" "x32863F" "x3528D6" "x4411B8" "x48284E" "x539023" "x59E553" "x5E4494" "x60C030" "x631487" "x64989F" "x690D59" "x6BEF27" "x6EB212" "x786D2C" "x7C29E5" "x7C6BF6" "x88CDF0" "x91B0BF" "x928ED8" "x96560E" "x9866F2" "x99E70D" "x9BBC5E" "x9E0F14" "xA03573" "xA06991" "xA0C0B0" "xA146DE" "xA3F17B" "xA4735B" "xC0A53C" "xC2FE32" "xC64601" "xC9CBD8" "xCBB91A" "xCD4EF2" "xCF5BB8" "xD3F539" "xD7B13A" "xDEA3E2" "xE69BC9" "xF19D07" "xF2A18E" "xF3F25C" "xF405A2" }
+    traits = { "state_trait_andes" "state_trait_chincha_islands" "state_trait_np_callao_bay" "state_trait_np_ucayali_river" "state_trait_sar_humboldt_current" }
     city = "x928ED8"
     port = "x6BEF27"
-    farm = "x60C030"
-    mine = "x20C0B0"
-    wood = "x187234"
-    arable_land = 28
-    arable_resources = { "building_maize_farm" "building_livestock_ranch" "building_cotton_plantation" "building_dye_plantation" "building_sugar_plantation" "building_vineyard" }
+    farm = "x9E0F14"
+    mine = "xC64601"
+    wood = "xA3F17B"
+    arable_land = 82
+    arable_resources = { "building_maize_farm" "building_livestock_ranch" "building_cotton_plantation" "building_dye_plantation" "building_sugar_plantation" "building_vineyard" "building_coffee_plantation" "building_tobacco_plantation" "building_banana_plantation" }
     capped_resources = {
-        building_logging_camp = 5
-        building_iron_mine = 4
+        building_logging_camp = 14
+        building_iron_mine = 21
         building_whaling_station = 5
         building_fishing_wharf = 7
-    }
-    naval_exit_id = 3024
-}
-
-STATE_NP_JUNIN = {
-    id = 2121
-    subsistence_building = "building_subsistence_farm"
-    provinces = { "x131D6D" "x2AFF79" "x2B7493" "x3528D6" "x4411B8" "x631487" "x690D59" "x7C29E5" "x96560E" "xA0C0B0" "xA146DE" "xA3F17B" "xC0A53C" "xC2FE32" "xC64601" "xD7B13A" "xF19D07" "xF3F25C" "xF405A2" }
-    traits = { "state_trait_andes" }
-    city = "xC64601"
-    farm = "x96560E"
-    mine = "x2B7493"
-    wood = "xA3F17B"
-    arable_land = 28
-    arable_resources = { "building_maize_farm" "building_livestock_ranch" "building_coffee_plantation" "building_tobacco_plantation" }
-    capped_resources = {
-        building_logging_camp = 3
         building_gold_mine = 6
-        building_iron_mine = 17
         building_lead_mine = 22
         building_sulfur_mine = 20
         building_coal_mine = 8
         building_copper_mine = 18
     }
-}
-
-STATE_NP_UCAYALI = {
-    id = 2122
-    subsistence_building = "building_subsistence_farm"
-    provinces = { "x03B9CB" "x0B1EE1" "x26F77F" "x3060D7" "x48284E" "x539023" "x59E553" "x64989F" "x6EB212" "x786D2C" "x7C6BF6" "x88CDF0" "x9866F2" "x99E70D" "x9BBC5E" "x9E0F14" "xA03573" "xA06991" "xA4735B" "xC9CBD8" "xCBB91A" "xCD4EF2" "xCF5BB8" "xDEA3E2" "xE69BC9" "xF2A18E" }
-    traits = { "state_trait_amazon_rainforest" "state_trait_np_ucayali_river" }
-    city = "x9E0F14"
-    farm = "xCBB91A"
-    mine = "xE69BC9"
-    wood = "x9866F2"
-    arable_land = 16
-    arable_resources = { "building_maize_farm" "building_coffee_plantation" "building_tobacco_plantation" "building_banana_plantation" }
-    capped_resources = {
-        building_logging_camp = 6
-    }
+    naval_exit_id = 3024
 }
 
 STATE_ICA = {
     id = 368
     subsistence_building = "building_subsistence_farm"
-    provinces = { "x05FB9B" "x08623F" "x25CF2A" "x32863F" "x6040B0" "xA7C0A9" "xB0BAC0" "xD3F539" "xDF00B0" "xE5E702" }
-    traits = { "state_trait_chincha_islands" "state_trait_sar_humboldt_current" }
-    city = "xDF00B0"
+    provinces = { "x003582" "x08623F" "x08AC16" "x08BBBC" "x0AF425" "x0D8A39" "x186AEE" "x199608" "x1CA561" "x1F2F47" "x32FF31" "x38EE47" "x3B8AB8" "x3C568C" "x3F9FD5" "x4061BE" "x40E12A" "x43494D" "x44B4A5" "x52BF37" "x5F849A" "x6040B0" "x6780B3" "x68D883" "x728391" "x7991EE" "x7B9FBE" "x7DD2F8" "x807F09" "x817BB5" "x82F15A" "x83E894" "x98E058" "xA101CC" "xA4CA0B" "xA4DAF3" "xA7C0A9" "xB0BAC0" "xB15AC4" "xB2AB53" "xB3DC65" "xBDFBD1" "xC6E532" "xCAB5E1" "xD464CF" "xD54205" "xDF00B0" "xDF4030" "xDFC030" "xE5E702" "xE7EB9B" "xF0A4FE" "xF211E2" "xF333CF" "xF3A702" "xFB1969" "xFF8828" }
+    traits = { "state_trait_andes" "state_trait_np_sacred_valley_terraces" "state_trait_np_madre_de_dios_river" "state_trait_sar_humboldt_current" }
+    city = "x98E058"
     port = "xE5E702"
-    farm = "x25CF2A"
-    mine = "xB0BAC0"
-    wood = "xD3F539"
-    arable_land = 26
-    arable_resources = { "building_maize_farm" "building_livestock_ranch" "building_cotton_plantation" "building_dye_plantation" "building_tobacco_plantation" "building_sugar_plantation" "building_vineyard" }
+    farm = "xDF00B0"
+    mine = "x52BF37"
+    wood = "xBDFBD1"
+    arable_land = 87
+    arable_resources = { "building_maize_farm" "building_livestock_ranch" "building_cotton_plantation" "building_dye_plantation" "building_tobacco_plantation" "building_sugar_plantation" "building_vineyard" "building_coffee_plantation" "building_banana_plantation" }
     capped_resources = {
-        building_iron_mine = 26
+        building_iron_mine = 36
         building_sulfur_mine = 16
-        building_logging_camp = 2
+        building_logging_camp = 15
         building_fishing_wharf = 4
     }
     naval_exit_id = 3152
 }
 
-STATE_NP_CUSCO = {
-    id = 2124
-    subsistence_building = "building_subsistence_farm"
-    provinces = { "x08BBBC" "x38EE47" "x40E12A" "x44B4A5" "x7B9FBE" "x82F15A" "x83E894" "x98E058" "xA4CA0B" "xB3DC65" "xC6E532" "xDF4030" "xE7EB9B" "xF3A702" }
-    traits = { "state_trait_andes" "state_trait_np_sacred_valley_terraces" }
-    city = "x98E058"
-    farm = "x44B4A5"
-    mine = "xE7EB9B"
-    wood = "x83E894"
-    arable_land = 31
-    arable_resources = { "building_maize_farm" "building_livestock_ranch" "building_coffee_plantation" }
-    capped_resources = {
-        building_iron_mine = 8
-        building_logging_camp = 4
-    }
-}
-
-STATE_NP_AYACUCHO = {
-    id = 2125
-    subsistence_building = "building_subsistence_farm"
-    provinces = { "x003582" "x08AC16" "x0D8A39" "x32FF31" "x3B8AB8" "x3C568C" "x4061BE" "x52BF37" "x5F849A" "x6780B3" "x68D883" "x7991EE" "x807F09" "xA101CC" "xA4DAF3" "xCAB5E1" "xDFC030" "xF333CF" "xFB1969" }
-    traits = { "state_trait_andes" }
-    city = "x52BF37"
-    farm = "x7991EE"
-    mine = "xF333CF"
-    wood = "x807F09"
-    arable_land = 25
-    arable_resources = { "building_maize_farm" "building_livestock_ranch" "building_coffee_plantation" "building_tobacco_plantation" }
-    capped_resources = {
-        building_iron_mine = 2
-        building_logging_camp = 2
-    }
-}
-
-STATE_NP_MADRE_DE_DIOS = {
-    id = 2126
-    subsistence_building = "building_subsistence_farm"
-    provinces = { "x0AF425" "x186AEE" "x199608" "x1CA561" "x1F2F47" "x3F9FD5" "x43494D" "x7DD2F8" "x817BB5" "xB15AC4" "xB2AB53" "xBDFBD1" "xD54205" "xF0A4FE" "xF211E2" "xFF8828" }
-    traits = { "state_trait_amazon_rainforest" "state_trait_np_madre_de_dios_river" }
-    city = "xBDFBD1"
-    farm = "xB2AB53"
-    mine = "xF211E2"
-    wood = "x817BB5"
-    arable_land = 12
-    arable_resources = { "building_maize_farm" "building_banana_plantation" }
-    capped_resources = {
-        building_logging_camp = 7
-    }
-}
-
 STATE_AREQUIPA = {
     id = 369
     subsistence_building = "building_subsistence_farm"
-    provinces = { "x007035" "x451783" "x67EC55" "x728391" "x79A3B0" "x7C1054" "x96798E" "xC16B62" "xC72B01" "xD464CF" "xD66487" "xDF23D0" "xDFC0B0" "xE326BA" "xF6869A" }
-    traits = { "state_trait_andes" "state_trait_sar_humboldt_current" }
+    provinces = { "x007035" "x2E3791" "x3BC37F" "x451783" "x67EC55" "x72698B" "x79A3B0" "x7C1054" "x89775D" "x8EC087" "x923040" "x96798E" "x96AB5D" "xB077B0" "xBB02B0" "xBED190" "xC16B62" "xC72B01" "xD619E0" "xD66487" "xDF23D0" "xDFC0B0" "xE326BA" "xF6869A" }
+    traits = { "state_trait_andes" "state_trait_np_titicaca_pastures" "state_trait_sar_humboldt_current" }
     city = "xC72B01"
     port = "xF6869A"
     farm = "x007035"
     mine = "xDFC0B0"
-    wood = "xDF23D0"
-    arable_land = 24
+    wood = "xBB02B0"
+    arable_land = 40
     arable_resources = { "building_maize_farm" "building_livestock_ranch" "building_cotton_plantation" "building_dye_plantation" "building_tobacco_plantation" "building_sugar_plantation" "building_vineyard" }
     capped_resources = {
-        building_iron_mine = 16
-        building_sulfur_mine = 48
+        building_iron_mine = 21
+        building_sulfur_mine = 56
         building_copper_mine = 6
-        building_logging_camp = 2
+        building_logging_camp = 3
         building_fishing_wharf = 5
     }
     naval_exit_id = 3152
-    min_cold_effect = 0.08
-    max_cold_effect = 0.23
-}
-
-STATE_NP_PUNO = {
-    id = 2127
-    subsistence_building = "building_subsistence_farm"
-    provinces = { "x2E3791" "x3BC37F" "x72698B" "x89775D" "x8EC087" "x923040" "x96AB5D" "xB077B0" "xBB02B0" "xBED190" "xD619E0" }
-    traits = { "state_trait_andes" "state_trait_np_titicaca_pastures" }
-    city = "xBB02B0"
-    farm = "xB077B0"
-    mine = "x2E3791"
-    wood = "xD619E0"
-    arable_land = 19
-    arable_resources = { "building_maize_farm" "building_livestock_ranch" }
-    capped_resources = {
-        building_iron_mine = 5
-        building_sulfur_mine = 8
-        building_logging_camp = 1
-    }
-    min_cold_effect = 0.12
+    min_cold_effect = 0.10
     max_cold_effect = 0.28
 }
 
@@ -748,39 +592,18 @@ STATE_BAJO_PARAGUAY = {
 STATE_BUENOS_AIRES = {
     id = 374
     subsistence_building = "building_subsistence_pasture"
-    provinces = { "x257F09" "x365A5B" "x3724A0" "x43859F" "x76B3DE" "x9FC353" "xAF5FC7" "xB0C090" "xB42CFD" "xBE8BB1" "xCA746C" "xD36F75" "xD4A781" "xD51453" "xD60BE9" "xDF0343" }
+    provinces = { "x0078F4" "x01BF3A" "x039D7B" "x04DB73" "x107756" "x186D61" "x1B3858" "x1B3D7D" "x1BC602" "x21A4C8" "x257F09" "x264684" "x273D46" "x2A263C" "x2A2DF9" "x2C2F3C" "x2D3E46" "x2F8EEF" "x318050" "x31C090" "x35D461" "x362CB9" "x365A5B" "x3724A0" "x393FDF" "x3BEB2E" "x438067" "x43859F" "x43966D" "x4BA895" "x4BFE37" "x500F71" "x522FE7" "x593C7C" "x5B6292" "x672B93" "x693145" "x6D6334" "x722D2B" "x76B3DE" "x7E59EB" "x822397" "x85E56B" "x882F94" "x8D241F" "x90F2A4" "x9371C9" "x94B28A" "x996A84" "x9BF036" "x9FC353" "xA1C031" "xA427EB" "xAA6512" "xAB8E24" "xAF5FC7" "xB04111" "xB04190" "xB07F50" "xB0C090" "xB1EAC9" "xB41CB3" "xB42CFD" "xB67755" "xBC83B9" "xBE17B4" "xBE8BB1" "xC8D04B" "xCA746C" "xD254DD" "xD36F75" "xD4A781" "xD51453" "xD60BE9" "xDAC4ED" "xDF0343" "xEBCAEF" "xF00190" "xF10B85" "xF1F9BA" "xF74125" }
     traits = { "state_trait_pampas" "state_trait_natural_harbors" }
     city = "x365A5B"
-    port = "x365A5B"
-    farm = "x9FC353"
-    mine = "xD4A781"
-    wood = "xD51453"
-    arable_land = 110
-    arable_resources = { "building_wheat_farm" "building_livestock_ranch" "building_vineyard" }
-    capped_resources = {
-        building_logging_camp = 4
-        building_fishing_wharf = 6
-    }
-    naval_exit_id = 3065
-    min_cold_effect = 0.00
-    max_cold_effect = 0.12
-}
-
-STATE_ARG_SOUTH_BUENOS_AIRES = {
-    id = 2134
-    subsistence_building = "building_subsistence_pasture"
-    provinces = { "x0078F4" "x01BF3A" "x039D7B" "x04DB73" "x107756" "x186D61" "x1B3858" "x1B3D7D" "x1BC602" "x21A4C8" "x264684" "x273D46" "x2A263C" "x2A2DF9" "x2C2F3C" "x2D3E46" "x2F8EEF" "x318050" "x31C090" "x35D461" "x362CB9" "x393FDF" "x3BEB2E" "x438067" "x43966D" "x4BA895" "x4BFE37" "x500F71" "x522FE7" "x593C7C" "x5B6292" "x672B93" "x693145" "x6D6334" "x722D2B" "x7E59EB" "x822397" "x85E56B" "x882F94" "x8D241F" "x90F2A4" "x9371C9" "x94B28A" "x996A84" "x9BF036" "xA1C031" "xA427EB" "xAA6512" "xAB8E24" "xB04111" "xB04190" "xB07F50" "xB1EAC9" "xB41CB3" "xB67755" "xBC83B9" "xBE17B4" "xC8D04B" "xD254DD" "xDAC4ED" "xEBCAEF" "xF00190" "xF10B85" "xF1F9BA" "xF74125" }
-    traits = { "state_trait_pampas" }
-    city = "x882F94"
     port = "x672B93"
-    farm = "x04DB73"
+    farm = "x882F94"
     mine = "x31C090"
-    wood = "x2C2F3C"
-    arable_land = 190
+    wood = "x04DB73"
+    arable_land = 300
     arable_resources = { "building_wheat_farm" "building_livestock_ranch" "building_vineyard" }
     capped_resources = {
-        building_logging_camp = 5
-        building_fishing_wharf = 6
+        building_logging_camp = 9
+        building_fishing_wharf = 12
     }
     naval_exit_id = 3065
     min_cold_effect = 0.00
@@ -814,15 +637,16 @@ STATE_PATAGONIA = {
 }
 
 STATE_RIO_NEGRO = {
+    #Mendoza
     id = 376
-    subsistence_building = "building_subsistence_farm"
-    provinces = { "x03FD75" "x08B647" "x0D8100" "x11E04B" "x230AE0" "x2B18E0" "x2B5897" "x300090" "x30E94A" "x3B06A4" "x3F05E8" "x4178C7" "x443E92" "x537183" "x571E1D" "x6C084A" "x745CF8" "x77E75A" "x780AF9" "x78901C" "x80C791" "x8976A7" "x8C91D6" "x935564" "x99E709" "x9D645E" "x9EC2C7" "x9F0243" "xAE79BE" "xB00090" "xBCD6E4" "xC1A1C8" "xC1D1A9" "xCAD9EC" "xCF4A9B" "xD81D58" "xDC370A" "xDC5BD4" "xEBA1B5" "xF5005C" "xF8B9BC" "xFA00A9" "xFDEBB0" }
+    subsistence_building = "building_subsistence_pasture"
+    provinces = { "x03FD75" "x08B647" "x0D8100" "x0F1339" "x105BA8" "x11E04B" "x19A814" "x230AE0" "x2B18E0" "x2B5897" "x2BBF2E" "x2D0CA4" "x300090" "x3002FF" "x30800E" "x30E94A" "x35839B" "x374BEF" "x3B06A4" "x3C651C" "x3F05E8" "x4178C7" "x435071" "x443E92" "x471938" "x4A0914" "x537183" "x571E1D" "x5B5500" "x5D6A63" "x625917" "x627AEA" "x644D92" "x6C084A" "x6C8C8C" "x6CF948" "x6D25DC" "x708011" "x745CF8" "x77E75A" "x780AF9" "x788B48" "x78901C" "x7F8525" "x8018A3" "x80C791" "x828DDF" "x8976A7" "x8AA282" "x8C91D6" "x90FE7E" "x911741" "x935564" "x939F2A" "x97865C" "x99E709" "x9D645E" "x9EC2C7" "x9F0243" "xA37A79" "xAE79BE" "xB00090" "xBCD6E4" "xBFD046" "xC1A1C8" "xC1D1A9" "xCAD9EC" "xCBC752" "xCD6C45" "xCF4A9B" "xCF5848" "xD2956F" "xD4ABBA" "xD81D58" "xDC370A" "xDC5BD4" "xE7CCBD" "xEBA1B5" "xF00110" "xF2801B" "xF5005C" "xF8B9BC" "xFA00A9" "xFDEBB0" }
     traits = { "state_trait_andes" "state_trait_sar_cuyo_oases" "state_trait_sar_cuyo_minerals" }
     city = "x78901C"
-    farm = "x99E709"
+    farm = "x19A814"
     mine = "xCAD9EC"
     wood = "x300090"
-    arable_land = 54
+    arable_land = 120
     arable_resources = { "building_wheat_farm" "building_livestock_ranch" "building_vineyard" }
     capped_resources = {
         building_iron_mine = 14
@@ -831,25 +655,7 @@ STATE_RIO_NEGRO = {
         building_coal_mine = 12
         building_sulfur_mine = 18
         building_gold_mine = 2
-        building_logging_camp = 4
-    }
-    min_cold_effect = 0.00
-    max_cold_effect = 0.11
-}
-
-STATE_ARG_WESTERN_PAMPAS = {
-    id = 2136
-    subsistence_building = "building_subsistence_pasture"
-    provinces = { "x0F1339" "x105BA8" "x19A814" "x2BBF2E" "x2D0CA4" "x3002FF" "x30800E" "x35839B" "x374BEF" "x3C651C" "x435071" "x471938" "x4A0914" "x5B5500" "x5D6A63" "x625917" "x627AEA" "x644D92" "x6C8C8C" "x6CF948" "x6D25DC" "x708011" "x788B48" "x7F8525" "x8018A3" "x828DDF" "x8AA282" "x90FE7E" "x911741" "x939F2A" "x97865C" "xA37A79" "xBFD046" "xCBC752" "xCD6C45" "xCF5848" "xD2956F" "xD4ABBA" "xE7CCBD" "xF00110" "xF2801B" }
-    traits = { "state_trait_pampas" }
-    city = "x6CF948"
-    farm = "x19A814"
-    mine = "x97865C"
-    wood = "x2D0CA4"
-    arable_land = 66
-    arable_resources = { "building_wheat_farm" "building_livestock_ranch" }
-    capped_resources = {
-        building_logging_camp = 8
+        building_logging_camp = 12
     }
     min_cold_effect = 0.00
     max_cold_effect = 0.11
@@ -876,40 +682,22 @@ STATE_LA_PAMPA = {
 STATE_SANTA_FE = {
     id = 378
     subsistence_building = "building_subsistence_farm"
-    provinces = { "x1C57E1" "x23965B" "x257673" "x267CD3" "x26B2A8" "x274BD4" "x28A097" "x31C010" "x32AD9F" "x36A907" "x3FAAD0" "x431457" "x453036" "x52F6AC" "x539122" "x556AD2" "x694D91" "x70C090" "x7F79B5" "x88E2D9" "xA04711" "xA131EA" "xA24B56" "xA95446" "xB00150" "xB5EF97" "xB6C8C8" "xB81311" "xB9990E" "xBA5F14" "xC91868" "xD1D600" "xDF2294" "xE2363C" "xEE922F" "xEF1E5B" "xF81E10" }
-    traits = { "state_trait_parana_river" "state_trait_pampas" }
+    provinces = { "x1C57E1" "x23965B" "x257673" "x267CD3" "x26B2A8" "x274BD4" "x28A097" "x31C010" "x32AD9F" "x36A907" "x3ED92C" "x3FAAD0" "x431457" "x453036" "x455F31" "x4CF210" "x52F6AC" "x539122" "x556AD2" "x5C52A5" "x694D91" "x6A3C9B" "x704010" "x70C090" "x7177B9" "x76565D" "x7F79B5" "x839A16" "x841A8E" "x87CEFA" "x88E2D9" "x9AE49A" "xA04711" "xA131EA" "xA24B56" "xA95446" "xABCFB1" "xB00150" "xB5EF97" "xB6C8C8" "xB81311" "xB9990E" "xBA5F14" "xC69BB9" "xC91868" "xD1D600" "xDB4C3B" "xDF2294" "xE2363C" "xEE922F" "xEF1E5B" "xF04011" "xF145AE" "xF1F90D" "xF81E10" }
+    traits = { "state_trait_parana_river" "state_trait_pampas" "state_trait_sar_entre_rios_trade" }
     city = "xEF1E5B"
+    port = "x704010"
     farm = "xF81E10"
     mine = "x23965B"
-    wood = "xDF2294"
-    arable_land = 48
+    wood = "x3ED92C"
+    arable_land = 90
     arable_resources = { "building_wheat_farm" "building_maize_farm" "building_livestock_ranch" "building_dye_plantation" "building_vineyard" }
     capped_resources = {
-        building_logging_camp = 6
+        building_logging_camp = 11
+        building_fishing_wharf = 2
     }
     resource = {
-        type = "building_oil_rig"
+        type = building_oil_rig
         undiscovered_amount = 20
-    }
-    min_cold_effect = 0.00
-    max_cold_effect = 0.06
-}
-
-STATE_ARG_ENTRE_RIOS = {
-    id = 2135
-    subsistence_building = "building_subsistence_farm"
-    provinces = { "x3ED92C" "x455F31" "x4CF210" "x5C52A5" "x6A3C9B" "x704010" "x7177B9" "x76565D" "x839A16" "x841A8E" "x87CEFA" "x9AE49A" "xABCFB1" "xC69BB9" "xDB4C3B" "xF04011" "xF145AE" "xF1F90D" }
-    traits = { "state_trait_pampas" "state_trait_sar_entre_rios_trade" }
-    city = "x5C52A5"
-    port = "x704010"
-    farm = "xABCFB1"
-    mine = "x9AE49A"
-    wood = "x3ED92C"
-    arable_land = 42
-    arable_resources = { "building_wheat_farm" "building_maize_farm" "building_livestock_ranch" "building_dye_plantation" "building_vineyard" }
-    capped_resources = {
-        building_logging_camp = 5
-        building_fishing_wharf = 2
     }
     naval_exit_id = 3065
     min_cold_effect = 0.00
@@ -978,124 +766,56 @@ STATE_CHACO = {
     max_cold_effect = 0.03
 }
 
-STATE_CHL_NORTE_CHICO = {
-    id = 2131
-    subsistence_building = "building_subsistence_farm"
-    provinces = { "x001886" "x1297F8" "x1D4FBD" "x38BE02" "x3B1319" "x423A89" "x61C0E9" "x6B96A8" "x792B0A" "x7CD76E" "x975852" "x983742" "xA53405" "xB17E89" "xB6BD11" "xB808E7" "xD08050" "xD3A966" "xE3764F" "xF0147F" "xFEDF06" "xFFF993" }
-    traits = { "state_trait_andes" "state_trait_chl_norte_chico_mining" "state_trait_sar_humboldt_current" }
-    city = "xFFF993"
-    port = "xFFF993"
-    farm = "xB6BD11"
-    mine = "x001886"
-    wood = "xA53405"
-    arable_land = 14
-    arable_resources = { "building_wheat_farm" "building_livestock_ranch" "building_vineyard" }
-    capped_resources = {
-        building_gold_mine = 5
-        building_iron_mine = 23
-        building_sulfur_mine = 30
-        building_copper_mine = 26
-        building_lead_mine = 10
-        building_fishing_wharf = 4
-        building_whaling_station = 1
-    }
-    naval_exit_id = 3152
-    min_cold_effect = 0.00
-    max_cold_effect = 0.05
-}
-
 STATE_SANTIAGO = {
     id = 382
     subsistence_building = "building_subsistence_farm"
-    provinces = { "x42CE23" "x5DED27" "x5F5835" "x6F3C8F" "x73C0F8" "x92EAB2" "x94DFAD" "x9E95B8" "xACD450" "xB57224" "xC3EC7E" "xC6A968" "xCF8B7D" "xD000D0" }
-    impassable = { "x94DFAD" "xC6A968" }
-    traits = { "state_trait_cordillera_de_la_costa" "state_trait_longitudinal_valley" "state_trait_sar_humboldt_current" }
+    provinces = { "x001886" "x1297F8" "x1D4FBD" "x38BE02" "x3B1319" "x423A89" "x42CE23" "x5080D0" "x5DED27" "x5F5835" "x61C0E9" "x6B96A8" "x6F3C8F" "x73C0F8" "x792B0A" "x7CD76E" "x92EAB2" "x94DFAD" "x975852" "x983742" "x9E95B8" "xA53405" "xACD450" "xAFBE09" "xB17E89" "xB57224" "xB6BD11" "xB808E7" "xC3EC7E" "xC6A968" "xCF8B7D" "xD000D0" "xD08050" "xD080D0" "xD3A966" "xE3764F" "xF0147F" "xFEDF06" "xFFF993" }
+    impassable = { "xD080D0" "xC6A968" "x94DFAD" }
+    traits = { "state_trait_andes" "state_trait_cordillera_de_la_costa" "state_trait_longitudinal_valley" "state_trait_chl_norte_chico_mining" "state_trait_sar_humboldt_current" }
     city = "x73C0F8"
     port = "x5DED27"
-    farm = "x6F3C8F"
-    mine = "x92EAB2"
-    wood = "xACD450"
-    arable_land = 26
-    arable_resources = { "building_wheat_farm" "building_livestock_ranch" "building_tobacco_plantation" "building_vineyard" }
+    farm = "xFFF993"
+    mine = "x001886"
+    wood = "xAFBE09"
+    arable_land = 51
+    arable_resources = { "building_wheat_farm" "building_livestock_ranch" "building_vineyard" "building_tobacco_plantation" }
     capped_resources = {
-        building_iron_mine = 6
-        building_sulfur_mine = 5
+        building_gold_mine = 5
+        building_iron_mine = 29
+        building_sulfur_mine = 35
+        building_copper_mine = 26
+        building_lead_mine = 10
+        building_fishing_wharf = 8
+        building_whaling_station = 2
         building_logging_camp = 3
-        building_fishing_wharf = 4
-        building_whaling_station = 1
     }
     naval_exit_id = 3152
     min_cold_effect = 0.00
     max_cold_effect = 0.05
-}
-
-STATE_CHL_COLCHAGUA_MAULE = {
-    id = 2132
-    subsistence_building = "building_subsistence_farm"
-    provinces = { "x24D8BD" "x29AFD4" "x304688" "x427820" "x5080D0" "xAAA21B" "xAFBE09" "xD080D0" "xD78C29" "xDAE7CA" "xF63FA0" }
-    impassable = { "x24D8BD" "x304688" "xD080D0" "xD78C29" }
-    traits = { "state_trait_longitudinal_valley" "state_trait_sar_humboldt_current" }
-    city = "x427820"
-    port = "xDAE7CA"
-    farm = "xAFBE09"
-    mine = "xAFBE09"
-    wood = "xAAA21B"
-    arable_land = 42
-    arable_resources = { "building_wheat_farm" "building_livestock_ranch" "building_tobacco_plantation" "building_vineyard" }
-    capped_resources = {
-        building_iron_mine = 4
-        building_sulfur_mine = 5
-        building_copper_mine = 6
-        building_logging_camp = 5
-        building_fishing_wharf = 2
-    }
-    naval_exit_id = 3152
-    min_cold_effect = 0.00
-    max_cold_effect = 0.05
-}
-
-STATE_CHL_BIOBIO = {
-    id = 2133
-    subsistence_building = "building_subsistence_farm"
-    provinces = { "x10C050" "x1A5ED2" "x31F03F" "x8848C6" "x904050" "x90C050" "x9DA2FB" "xA316F5" "xB72711" "xE70539" "xE855B1" "xF0CA34" "xF2263F" "xF68D31" }
-    impassable = { "x31F03F" }
-    traits = { "state_trait_cordillera_de_la_costa" "state_trait_chl_lota_coronel_coalfield" "state_trait_sar_humboldt_current" }
-    city = "x904050"
-    port = "x904050"
-    farm = "x10C050"
-    mine = "xF68D31"
-    wood = "xE855B1"
-    arable_land = 32
-    arable_resources = { "building_wheat_farm" "building_livestock_ranch" "building_tobacco_plantation" "building_vineyard" }
-    capped_resources = {
-        building_coal_mine = 60
-        building_sulfur_mine = 8
-        building_lead_mine = 8
-        building_logging_camp = 9
-        building_fishing_wharf = 4
-        building_whaling_station = 1
-    }
-    naval_exit_id = 3152
 }
 
 STATE_LOS_RIOS = {
     id = 383
     subsistence_building = "building_subsistence_farm"
-    provinces = { "x02C052" "x142AEF" "x3D3ED8" "x42A6B5" "x49F9FC" "x83D701" "x9040D0" "x90C0D0" "xCFB481" }
-    traits = { "state_trait_andes" "state_trait_longitudinal_valley" "state_trait_chl_valdivian_forest" "state_trait_sar_humboldt_transition" }
-    city = "x9040D0"
+    provinces = { "x02C052" "x10C050" "x142AEF" "x1A5ED2" "x24D8BD" "x29AFD4" "x304688" "x31F03F" "x3D3ED8" "x427820" "x42A6B5" "x49F9FC" "x83D701" "x8848C6" "x904050" "x9040D0" "x90C050" "x90C0D0" "x9DA2FB" "xA316F5" "xAAA21B" "xB72711" "xCFB481" "xD78C29" "xDAE7CA" "xE70539" "xE855B1" "xF0CA34" "xF2263F" "xF63FA0" "xF68D31" }
+    impassable = { "x31F03F" "x24D8BD" "x304688" "xD78C29" }
+    traits = { "state_trait_andes" "state_trait_cordillera_de_la_costa" "state_trait_longitudinal_valley" "state_trait_chl_lota_coronel_coalfield" "state_trait_chl_valdivian_forest" "state_trait_sar_humboldt_transition" }
+    city = "x904050"
     port = "x9040D0"
     farm = "x90C0D0"
-    mine = "x42A6B5"
+    mine = "x427820"
     wood = "x83D701"
-    arable_land = 30
-    arable_resources = { "building_wheat_farm" "building_livestock_ranch" }
+    arable_land = 93
+    arable_resources = { "building_wheat_farm" "building_livestock_ranch" "building_tobacco_plantation" "building_vineyard" }
     capped_resources = {
-        building_sulfur_mine = 8
-        building_lead_mine = 6
-        building_logging_camp = 20
-        building_fishing_wharf = 4
-        building_whaling_station = 2
+        building_iron_mine = 4
+        building_sulfur_mine = 21
+        building_copper_mine = 6
+        building_logging_camp = 34
+        building_fishing_wharf = 10
+        building_coal_mine = 60
+        building_lead_mine = 14
+        building_whaling_station = 3
     }
     naval_exit_id = 3152
 }

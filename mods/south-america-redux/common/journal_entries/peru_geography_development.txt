@@ -14,6 +14,8 @@
         has_technology_researched = manufacturies
     }
 
+    activation_description = { always = yes }
+
     can_deactivate = yes
 
     outcome = {
@@ -58,6 +60,8 @@ je_np_arequipa_copper = {
         has_technology_researched = dynamite
     }
 
+    activation_description = { always = yes }
+
     can_deactivate = yes
 
     outcome = {
@@ -95,14 +99,16 @@ je_np_cusco_copper = {
 
     is_shown_when_inactive = {
         np_is_peruvian_development_country = yes
-        owns_entire_state_region = STATE_NP_CUSCO
+        owns_entire_state_region = STATE_ICA
         NOT = { has_global_variable = np_cusco_copper_opened }
     }
 
     possible = {
-        owns_entire_state_region = STATE_NP_CUSCO
+        owns_entire_state_region = STATE_ICA
         has_technology_researched = dynamite
     }
+
+    activation_description = { always = yes }
 
     can_deactivate = yes
 
@@ -114,17 +120,17 @@ je_np_cusco_copper = {
 
         trigger = {
             np_is_peruvian_development_country = yes
-            owns_entire_state_region = STATE_NP_CUSCO
+            owns_entire_state_region = STATE_ICA
             NOT = { has_global_variable = np_cusco_copper_opened }
             any_scope_state = {
-                state_region = s:STATE_NP_CUSCO
+                state_region = s:STATE_ICA
                 has_building = building_railway
             }
         }
 
         effect = {
             set_global_variable = np_cusco_copper_opened
-            s:STATE_NP_CUSCO = {
+            s:STATE_ICA = {
                 change_resource_potential = {
                     type = building_copper_mine
                     amount = 6
