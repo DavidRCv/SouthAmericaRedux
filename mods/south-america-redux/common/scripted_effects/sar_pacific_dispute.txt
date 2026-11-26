@@ -1,0 +1,31 @@
+﻿# Call in Chile with an eligible region. The original owner is kept for all subsequent checks.
+sar_pacific_open_talks = {
+    $REGION$ = {
+        random_scope_state = {
+            save_scope_as = sar_pacific_state
+            owner = { save_scope_as = sar_pacific_owner }
+        }
+    }
+    set_variable = { name = sar_pacific_counterparty value = scope:sar_pacific_owner }
+    set_variable = { name = sar_pacific_target value = scope:sar_pacific_state }
+    set_variable = sar_pacific_opened
+    set_variable = { name = sar_pacific_response_window days = 360 value = yes }
+    scope:sar_pacific_owner = { trigger_event = { id = sar_pacific_dispute.2 popup = yes } }
+}
+
+sar_pacific_escalate = {
+    if = {
+        limit = { sar_pacific_can_launch_play = yes }
+        set_variable = sar_pacific_launching
+        create_diplomatic_play = {
+            name = sar_pacific_diplomatic_play
+            type = dp_conquer_state
+            target_state = var:sar_pacific_target
+        }
+        remove_variable = sar_pacific_launching
+        if = {
+            limit = { NOT = { has_variable = sar_pacific_play_open } }
+            set_variable = sar_pacific_closed
+        }
+    }
+}

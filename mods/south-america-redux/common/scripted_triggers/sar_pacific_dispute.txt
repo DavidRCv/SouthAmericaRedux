@@ -1,0 +1,96 @@
+﻿sar_pacific_chile_ready = {
+    c:CHL ?= this
+    is_subject = no
+    is_at_war = no
+}
+
+sar_pacific_counterparty_available = {
+    is_subject = no
+    is_at_war = no
+    NOT = { has_truce_with = c:CHL }
+}
+
+sar_pacific_antofagasta_available = {
+    sar_pacific_chile_ready = yes
+    s:STATE_ANTOFAGASTA = {
+        any_scope_state = {
+            owner = {
+                OR = { c:BOL ?= this c:PEU ?= this c:PBC ?= this }
+                sar_pacific_counterparty_available = yes
+                owns_entire_state_region_uncontested = STATE_ANTOFAGASTA
+            }
+        }
+    }
+}
+
+sar_pacific_tarapaca_available = {
+    sar_pacific_chile_ready = yes
+    s:STATE_TARAPACA = {
+        any_scope_state = {
+            owner = {
+                OR = { c:PEU ?= this c:PBC ?= this }
+                sar_pacific_counterparty_available = yes
+                owns_entire_state_region_uncontested = STATE_TARAPACA
+            }
+        }
+    }
+}
+
+sar_pacific_original_owner_holds_coast = {
+    var:sar_pacific_counterparty ?= {
+        OR = {
+            AND = {
+                c:CHL ?= { has_variable = sar_pacific_over_antofagasta }
+                owns_entire_state_region_uncontested = STATE_ANTOFAGASTA
+            }
+            AND = {
+                c:CHL ?= { NOT = { has_variable = sar_pacific_over_antofagasta } }
+                owns_entire_state_region_uncontested = STATE_TARAPACA
+            }
+        }
+    }
+}
+
+sar_pacific_chile_holds_disputed_coast = {
+    OR = {
+        AND = {
+            has_variable = sar_pacific_over_antofagasta
+            owns_entire_state_region_uncontested = STATE_ANTOFAGASTA
+        }
+        AND = {
+            NOT = { has_variable = sar_pacific_over_antofagasta }
+            owns_entire_state_region_uncontested = STATE_TARAPACA
+        }
+    }
+}
+
+sar_pacific_dispute_possible = {
+    c:CHL ?= this
+    game_date >= 1850.1.1
+    NOT = { has_variable = sar_pacific_finished }
+    OR = {
+        has_variable = sar_pacific_opened
+        sar_pacific_antofagasta_available = yes
+        sar_pacific_tarapaca_available = yes
+    }
+}
+
+sar_pacific_can_launch_play = {
+    sar_pacific_chile_ready = yes
+    has_variable = sar_pacific_refused
+    NOT = { has_variable = sar_pacific_closed }
+    aggressive_diplomatic_plays_permitted = yes
+    is_diplomatic_play_committed_participant = no
+    sar_pacific_original_owner_holds_coast = yes
+    var:sar_pacific_counterparty ?= {
+        sar_pacific_counterparty_available = yes
+        relations:root < relations_threshold:cordial
+        is_diplomatic_play_committed_participant = no
+        NOT = {
+            any_scope_treaty = {
+                binds = root
+                any_scope_article = { has_type = alliance }
+            }
+        }
+    }
+}

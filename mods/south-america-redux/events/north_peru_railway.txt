@@ -4,9 +4,11 @@ north_peru_railway.1 = {
     type = country_event
     title = north_peru_railway.1.t
     desc = north_peru_railway.1.d
+    event_image = { video = "unspecific_trains" }
 
     option = {
         name = north_peru_railway.1.a
         default_option = yes
+        custom_tooltip = north_peru_railway.1.reward
     }
 }

@@ -1,0 +1,86 @@
+﻿je_sar_pacific_dispute = {
+    group = je_group_historical_content
+    icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+    is_shown_when_inactive = {
+        c:CHL ?= this
+        NOT = { has_variable = sar_pacific_finished }
+    }
+
+    possible = { sar_pacific_dispute_possible = yes }
+
+    activation_description = { always = yes }
+    scripted_button = sar_pacific_antofagasta_button
+    scripted_button = sar_pacific_tarapaca_button
+
+    status_desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { has_variable = sar_pacific_play_open }
+                desc = sar_pacific_waiting_for_settlement
+            }
+            triggered_desc = {
+                trigger = { has_variable = sar_pacific_refused }
+                desc = sar_pacific_waiting_for_chile
+            }
+            triggered_desc = {
+                trigger = { has_variable = sar_pacific_opened }
+                desc = sar_pacific_waiting_for_reply
+            }
+            desc = sar_pacific_choose_a_dispute
+        }
+    }
+
+    outcome = {
+        header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
+        conclusion_desc = je_sar_pacific_arbitration
+        color = "gold_positive"
+        trigger = { has_variable = sar_pacific_arbitrated }
+        effect = { hidden_effect = { set_variable = sar_pacific_finished } }
+    }
+
+    outcome = {
+        header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
+        conclusion_desc = je_sar_pacific_cession
+        color = "gold_positive"
+        trigger = {
+            has_variable = sar_pacific_closed
+            has_variable = sar_pacific_play_open
+            sar_pacific_chile_holds_disputed_coast = yes
+        }
+        effect = { hidden_effect = { set_variable = sar_pacific_finished } }
+    }
+
+    outcome = {
+        header = je_standard_failure_header
+        effect_header = je_standard_on_failure_header
+        conclusion_desc = je_sar_pacific_no_cession
+        color = "blue_negative"
+        trigger = {
+            has_variable = sar_pacific_closed
+            has_variable = sar_pacific_play_open
+            sar_pacific_chile_holds_disputed_coast = no
+        }
+        effect = { hidden_effect = { set_variable = sar_pacific_finished } }
+    }
+
+    outcome = {
+        header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
+        conclusion_desc = je_sar_pacific_stand_down
+        color = "gold_positive"
+        trigger = {
+            has_variable = sar_pacific_opened
+            NOT = { has_variable = sar_pacific_arbitrated }
+            NOT = { has_variable = sar_pacific_play_open }
+            OR = {
+                has_variable = sar_pacific_closed
+                NOT = { has_variable = sar_pacific_response_window }
+                sar_pacific_original_owner_holds_coast = no
+            }
+        }
+        effect = { hidden_effect = { set_variable = sar_pacific_finished } }
+    }
+}

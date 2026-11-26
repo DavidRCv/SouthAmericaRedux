@@ -1,0 +1,30 @@
+﻿sar_pacific_antofagasta_button = {
+    name = "sar_pacific_antofagasta_button"
+    desc = "sar_pacific_antofagasta_button_desc"
+
+    visible = { NOT = { has_variable = sar_pacific_opened } }
+    possible = { sar_pacific_antofagasta_available = yes }
+    ai_chance = { value = 5 }
+
+    effect = {
+        set_variable = sar_pacific_over_antofagasta
+        sar_pacific_open_talks = { REGION = s:STATE_ANTOFAGASTA }
+    }
+}
+
+sar_pacific_tarapaca_button = {
+    name = "sar_pacific_tarapaca_button"
+    desc = "sar_pacific_tarapaca_button_desc"
+
+    visible = { NOT = { has_variable = sar_pacific_opened } }
+    possible = { sar_pacific_tarapaca_available = yes }
+    ai_chance = {
+        value = 2
+        if = {
+            limit = { sar_pacific_antofagasta_available = yes }
+            multiply = 0
+        }
+    }
+
+    effect = { sar_pacific_open_talks = { REGION = s:STATE_TARAPACA } }
+}

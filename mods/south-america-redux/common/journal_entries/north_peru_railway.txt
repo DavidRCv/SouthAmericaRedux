@@ -17,6 +17,8 @@
         NOT = { has_global_variable = np_central_railway_built }
     }
 
+    activation_description = { always = yes }
+
     can_deactivate = yes
 
     outcome = {

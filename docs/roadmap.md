@@ -1,5 +1,11 @@
 # South America Redux roadmap
 
+## 0.8.0 narrative and continuity update
+
+The repository is the canonical source. Tag v0.7.1 records the imported local baseline, including its companion mod, validation fixtures, and release history. The launcher's existing mod name remains the save identity, and the metadata version marks the release.
+
+The Central Railway now uses the train event art and names the applied rewards for Lima and Junín–Pasco. The Pastaza result notices use the affected state as their placement and show the original rewards as already applied. The Pacific Coast Dispute gives Chile a choice between Antofagasta and Tarapacá, taking the current territorial owner and political outcome into account. [Pacific dispute design and checks](pacific-dispute.md) · [1861 campaign audit](campaign-audit.md)
+
 ## 0.7.1 terrain adjustment
 
 Potosí starts with the vanilla Andes terrain trait and drops the flat +4 Infrastructure from Routes to the Mining Highlands. The starting maize farm and the later railway reward remain part of the regional balance changes.

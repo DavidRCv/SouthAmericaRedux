@@ -1,0 +1,52 @@
+﻿# Explicit enrollment also gives pre-0.8.0 campaigns the new journal.
+on_monthly_pulse = {
+    on_actions = { sar_pacific_offer_journal }
+}
+
+sar_pacific_offer_journal = {
+    trigger = {
+        c:CHL ?= {
+            NOT = { has_journal_entry = je_sar_pacific_dispute }
+            sar_pacific_dispute_possible = yes
+        }
+    }
+    effect = { c:CHL ?= { add_journal_entry = { type = je_sar_pacific_dispute } } }
+}
+
+on_diplo_play_start = {
+    on_actions = { sar_pacific_mark_play }
+}
+
+sar_pacific_mark_play = {
+    trigger = {
+        initiator ?= c:CHL
+        is_diplomatic_play_type = dp_conquer_state
+        c:CHL ?= { has_variable = sar_pacific_launching }
+        target ?= c:CHL.var:sar_pacific_counterparty
+    }
+    effect = {
+        set_variable = sar_pacific_tracked_play
+        c:CHL ?= { set_variable = sar_pacific_play_open }
+    }
+}
+
+on_diplo_play_back_down = {
+    on_actions = { sar_pacific_play_backed_down }
+}
+
+sar_pacific_play_backed_down = {
+    trigger = { has_variable = sar_pacific_tracked_play }
+    effect = { c:CHL ?= { set_variable = sar_pacific_closed } }
+}
+
+on_won_war = { on_actions = { sar_pacific_war_ended } }
+on_lost_war = { on_actions = { sar_pacific_war_ended } }
+on_inconclusive_war = { on_actions = { sar_pacific_war_ended } }
+
+sar_pacific_war_ended = {
+    trigger = {
+        c:CHL ?= this
+        scope:diplomatic_play ?= { has_variable = sar_pacific_tracked_play }
+    }
+    effect = { set_variable = sar_pacific_closed }
+}

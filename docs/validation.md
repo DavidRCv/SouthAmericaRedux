@@ -12,7 +12,7 @@ To compare Tiger with a previous checkout, supply its mod folder and a locally i
 python -B tools/validation/validate.py --geometry --tiger PATH_TO_VIC3_TIGER --baseline PATH_TO_BASELINE_MOD --regional mods/regional-geography
 ~~~
 
-Use `--game` for a nondefault Steam library and `--mod` to validate a specific package. Tiger v1.19.0 predates Victoria 3 1.15.2. Its reports for the current Journal Entry activation and outcome fields carry over from 0.7.0. The validator reports the game-file overrides, including the travel spline asset. [Tiger release](https://github.com/amtep/tiger/releases/tag/v1.19.0)
+Use `--game` for a nondefault Steam library and `--mod` to validate a specific package. Tiger v1.19.0 predates Victoria 3 1.15.2. Confirm journal and uncontested-owner diagnostics against the installed game and an engine run. The validator reports the game-file overrides, including the travel spline asset. [Tiger release](https://github.com/amtep/tiger/releases/tag/v1.19.0)
 
 ## Windowless game checks
 
@@ -20,6 +20,18 @@ The installed engine can run a separate campaign with `-nographics -handsoff` an
 
 ## Interactive checks
 
-Start a fresh 1836 game with South America Redux 0.7.1 and Regional Geography for the new building history. Check the port markers and sailing routes on the map, the Serra do Mar construction breakdown in the four coastal states and Potosí’s Andes terrain, and the two Humboldt throughput regions. For the opening economy compare staffing, local prices, food security, and infrastructure against matching dates, game settings, and DLC.
+Start a fresh 1836 game with South America Redux and Regional Geography for the new building history. Check the port markers and sailing routes on the map, the Serra do Mar construction breakdown in the four coastal states and Potosí’s Andes terrain, and the two Humboldt throughput regions. For the opening economy compare staffing, local prices, food security, and infrastructure against matching dates, game settings, and DLC.
 
 The mod includes optional native scripted tests under `tools/scripted_tests`. In a debug session, `scripted_tests none` enables checks without saving failures. Outcome tests check the named state reward when its award flag appears. Outcomes the campaign never reaches can be skipped. Open each scenario before its test deadline and record the resulting tooltip or exact field from the save. [Loreto–Pastaza case checklist](roadmap.md#loretopastaza-060-checks)
+
+## Scenario fixtures
+
+Add a fixture from tools/validation/fixtures after both real mods in an isolated playset. Load exactly one fixture at a time. The fixtures alter the test campaign to reach the meaningful branches quickly.
+
+| Fixture | Checkpoints |
+| --- | --- |
+| Pacific owners | Start from a copy of a campaign where Chile holds Antofagasta and Peru holds Tarapacá, with the countries at peace. The fixture transfers the coast during the next monthly check and records which owner cases pass. |
+| Pastaza | Inspect the split before acquisition, then the acquisition modifiers after the Peruvian and Ecuadorian transfers. |
+| Corridor | Inspect the completion flags and reward traits after the required infrastructure is supplied. |
+
+Use a copy when testing a saved campaign. Event artwork and tooltips need an interactive UI check, even after in-engine script checks and file validation pass. The geography validator also verifies the three Pastaza outcome popups, the railway popup, and both Pacific dispute popups use locally available media and bilingual options with visible consequence text.

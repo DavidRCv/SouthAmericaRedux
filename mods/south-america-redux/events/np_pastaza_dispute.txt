@@ -54,6 +54,7 @@ np_pastaza_dispute.2 = {
 
 np_pastaza_dispute.3 = {
     type = country_event
+    placement = scope:sar_pastaza_state
     title = np_pastaza_dispute.3.t
     desc = np_pastaza_dispute.3.d
     event_image = { video = "southamerica_aristocrats" }
@@ -67,6 +68,7 @@ np_pastaza_dispute.3 = {
     }
 
     immediate = {
+        s:STATE_PASTAZA.region_state:PEU ?= { save_scope_as = sar_pastaza_state }
         set_global_variable = np_pastaza_acquisition_rewarded
         add_modifier = { name = np_pastaza_frontier_consolidated months = -1 }
         s:STATE_PASTAZA.region_state:PEU ?= {
@@ -80,11 +82,13 @@ np_pastaza_dispute.3 = {
     option = {
         name = np_pastaza_dispute.3.a
         default_option = yes
+        custom_tooltip = np_pastaza_acquisition_reward
     }
 }
 
 np_pastaza_dispute.4 = {
     type = country_event
+    placement = scope:sar_pastaza_state
     title = np_pastaza_dispute.4.t
     desc = np_pastaza_dispute.4.d
     event_image = { video = "southamerica_aristocrats" }
@@ -103,6 +107,7 @@ np_pastaza_dispute.4 = {
     }
 
     immediate = {
+        s:STATE_PASTAZA.region_state:ECU ?= { save_scope_as = sar_pastaza_state }
         set_global_variable = np_pastaza_defense_rewarded
         add_modifier = { name = np_pastaza_frontier_defended months = -1 }
         s:STATE_PASTAZA.region_state:ECU ?= {
@@ -113,11 +118,13 @@ np_pastaza_dispute.4 = {
     option = {
         name = np_pastaza_dispute.4.a
         default_option = yes
+        custom_tooltip = np_pastaza_defense_reward
     }
 }
 
 np_pastaza_dispute.5 = {
     type = country_event
+    placement = scope:sar_pastaza_state
     title = np_pastaza_dispute.5.t
     desc = np_pastaza_dispute.5.d
     event_image = { video = "southamerica_aristocrats" }
@@ -131,6 +138,7 @@ np_pastaza_dispute.5 = {
     }
 
     immediate = {
+        s:STATE_PASTAZA.region_state:ECU ?= { save_scope_as = sar_pastaza_state }
         set_global_variable = np_pastaza_loreto_rewarded
         add_modifier = { name = np_pastaza_frontier_consolidated months = -1 }
         s:STATE_PASTAZA.region_state:ECU ?= {
@@ -144,5 +152,6 @@ np_pastaza_dispute.5 = {
     option = {
         name = np_pastaza_dispute.5.a
         default_option = yes
+        custom_tooltip = np_pastaza_acquisition_reward
     }
 }

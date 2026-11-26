@@ -1,0 +1,32 @@
+﻿on_monthly_pulse = {
+    on_actions = { sar_pacific_test_possible_owners }
+}
+
+sar_pacific_test_possible_owners = {
+    trigger = {
+        NOT = { has_global_variable = sar_test_pacific_owners_done }
+    }
+
+    effect = {
+        s:STATE_ANTOFAGASTA.region_state:CHL ?= { set_state_owner = c:BOL }
+        c:CHL ?= {
+            if = {
+                limit = { sar_pacific_antofagasta_available = yes }
+                set_global_variable = sar_test_bolivia_antofagasta
+            }
+        }
+        c:BOL ?= { change_tag = PBC }
+        s:STATE_TARAPACA.region_state:PEU ?= { set_state_owner = c:PBC }
+        c:CHL ?= {
+            if = {
+                limit = { sar_pacific_antofagasta_available = yes }
+                set_global_variable = sar_test_confederation_antofagasta
+            }
+            if = {
+                limit = { sar_pacific_tarapaca_available = yes }
+                set_global_variable = sar_test_confederation_tarapaca
+            }
+        }
+        set_global_variable = sar_test_pacific_owners_done
+    }
+}

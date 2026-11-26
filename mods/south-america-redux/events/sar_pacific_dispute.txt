@@ -1,0 +1,91 @@
+﻿namespace = sar_pacific_dispute
+
+sar_pacific_dispute.2 = {
+    type = country_event
+    placement = scope:sar_pacific_state
+    title = sar_pacific_dispute.2.t
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { c:PBC ?= this }
+                desc = sar_pacific_dispute.2.confederation
+            }
+            triggered_desc = {
+                trigger = { c:PEU ?= this }
+                desc = sar_pacific_dispute.2.peru
+            }
+            desc = sar_pacific_dispute.2.bolivia
+        }
+    }
+    event_image = { video = "southamerica_aristocrats" }
+    duration = 3
+
+    trigger = {
+        c:CHL ?= {
+            var:sar_pacific_counterparty ?= ROOT
+            has_variable = sar_pacific_response_window
+            NOT = { has_variable = sar_pacific_finished }
+            sar_pacific_original_owner_holds_coast = yes
+        }
+    }
+
+    option = {
+        name = sar_pacific_dispute.2.a
+        default_option = yes
+        ai_chance = { base = 45 }
+        custom_tooltip = sar_pacific_arbitration_tt
+        change_relations = { country = c:CHL value = 15 }
+        hidden_effect = { c:CHL ?= { set_variable = sar_pacific_arbitrated } }
+    }
+
+    option = {
+        name = sar_pacific_dispute.2.b
+        ai_chance = { base = 55 }
+        custom_tooltip = sar_pacific_refusal_tt
+        change_relations = { country = c:CHL value = -20 }
+        hidden_effect = {
+            c:CHL ?= {
+                set_variable = sar_pacific_refused
+                trigger_event = { id = sar_pacific_dispute.3 popup = yes }
+            }
+        }
+    }
+}
+
+sar_pacific_dispute.3 = {
+    type = country_event
+    placement = scope:sar_pacific_state
+    title = sar_pacific_dispute.3.t
+    desc = sar_pacific_dispute.3.d
+    event_image = { video = "southamerica_aristocrats" }
+    duration = 3
+
+    trigger = {
+        c:CHL ?= this
+        has_variable = sar_pacific_response_window
+        has_variable = sar_pacific_refused
+        NOT = { has_variable = sar_pacific_finished }
+    }
+
+    option = {
+        name = sar_pacific_dispute.3.a
+        trigger = { sar_pacific_can_launch_play = yes }
+        ai_chance = {
+            base = 30
+            modifier = {
+                factor = 0
+                "potential_diplomatic_play_power_ratio(var:sar_pacific_counterparty)" < 1
+            }
+        }
+        custom_tooltip = sar_pacific_escalation_tt
+        hidden_effect = { sar_pacific_escalate = yes }
+    }
+
+    option = {
+        name = sar_pacific_dispute.3.b
+        default_option = yes
+        ai_chance = { base = 70 }
+        custom_tooltip = sar_pacific_stand_down_tt
+        hidden_effect = { set_variable = sar_pacific_closed }
+    }
+}

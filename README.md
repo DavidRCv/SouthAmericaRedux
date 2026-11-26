@@ -11,4 +11,4 @@ A local Victoria 3 mod covering South American geography, early economies, and r
 
 Copy each folder inside mods into the Victoria 3 local mod directory and enable Regional Geography before South America Redux. Keep the launcher name from the metadata if resuming a matching campaign. The stable local install may retain an older folder name.
 
-[Continuity guide](AGENTS.md) · [Roadmap](docs/roadmap.md) · [Validation](docs/validation.md)
+[Continuity guide](AGENTS.md) · [Roadmap](docs/roadmap.md) · [Validation](docs/validation.md) · [Campaign audit](docs/campaign-audit.md) · [Pacific Coast Dispute](docs/pacific-dispute.md)

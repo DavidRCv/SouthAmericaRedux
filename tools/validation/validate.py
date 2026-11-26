@@ -272,6 +272,39 @@ def check_regional_expansion(game, mod, regions):
     return errors
 
 
+def check_event_presentation(game, mod):
+    errors = []
+    aliases = blocks(parse(game / "gfx/media_aliases/media_aliases.txt"))
+    event_files = {
+        "north_peru_railway.txt": ("north_peru_railway.1",),
+        "np_pastaza_dispute.txt": (
+            "np_pastaza_dispute.3", "np_pastaza_dispute.4", "np_pastaza_dispute.5",
+        ),
+        "sar_pacific_dispute.txt": ("sar_pacific_dispute.2", "sar_pacific_dispute.3"),
+    }
+    localizations = {}
+    for language in ("english", "spanish"):
+        localizations[language] = set()
+        for p in (mod / "localization" / language).glob("*_l_*.yml"):
+            localizations[language].update(re.findall(r"(?m)^\s*([\w.]+):", p.read_text(encoding="utf-8-sig")))
+
+    for filename, keys in event_files.items():
+        events = blocks(parse(mod / "events" / filename))
+        for key in keys:
+            event = events.get(key, [])
+            alias = field(field(event, "event_image", []), "video")
+            asset = field(aliases.get(alias, []), "video")
+            if not asset or not (game / asset).is_file():
+                errors.append(f"{key} has no installed event video")
+            for option in values(event, "option"):
+                label = field(option, "name")
+                tooltip = field(option, "custom_tooltip")
+                for language, localized in localizations.items():
+                    if label not in localized or tooltip not in localized:
+                        errors.append(f"{key} needs {language} option and consequence text")
+    return errors
+
+
 def compare(game, mod, geometry):
     errors = []
     map_tree = parse(mod / REGIONS)
@@ -365,6 +398,8 @@ def compare(game, mod, geometry):
         errors.extend(check_geometry(game, regions, changed, owned_states))
     if (mod / "common/journal_entries/sar_trade_corridors.txt").exists():
         errors.extend(check_regional_expansion(game, mod, regions))
+    if (mod / "events/sar_pacific_dispute.txt").is_file():
+        errors.extend(check_event_presentation(game, mod))
 
     return errors, len(changed), len(new_provinces)
 
